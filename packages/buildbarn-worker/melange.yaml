@@ -1,0 +1,58 @@
+# Buildbarn's bb_worker, from its source at the commit the grid's
+# scheduler is of, with Frontseat's patches (*.patch beside this file,
+# Apache-2.0 as Buildbarn is) applied in order: a worker that records what
+# an action touched of its input root (observe=v1), indexes it by a weak
+# key, and can run every action of a build directory in one directory of
+# a fixed name. The patches are frontseat-dev/frontseat's
+# (stack/image/buildbarn), made there by `git format-patch --zero-commit
+# 582d07f..` of the branch they were written on, and copied here
+# unchanged: the series is the one its local stack builds.
+package:
+  name: buildbarn-worker
+  version: 0.0.0_git20261008
+  epoch: 0
+  description: Buildbarn's bb_worker, with input root access recording and a fixed action directory
+  copyright:
+    - license: Apache-2.0
+
+environment:
+  contents:
+    repositories:
+      - https://packages.wolfi.dev/os
+    keyring:
+      - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+      - busybox
+      - ca-certificates-bundle
+      - git
+      - go-1.27
+      - patch
+
+pipeline:
+  - uses: git-checkout
+    with:
+      repository: https://github.com/buildbarn/bb-remote-execution
+      branch: main
+      depth: -1
+      expected-commit: 582d07ff2acc2faa91b3e875e62bf610b13d37b5
+  - uses: patch
+    with:
+      patches: >-
+        0001-Add-an-option-to-disable-READDIRPLUS-on-FUSE-mounts.patch
+        0002-Record-which-parts-of-an-input-root-an-action-observ.patch
+        0003-Let-bb_worker-attach-input-root-access-records-to-ac.patch
+        0004-Index-recorded-actions-by-a-weak-key-in-the-Action-C.patch
+        0005-Let-build-directories-run-every-action-in-a-director.patch
+  # Static, so that it runs wherever it is mounted: the grid's charts
+  # mount this image into the runner's and run /app/bb_worker there.
+  - runs: |
+      CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-mod=readonly \
+        go build -trimpath -ldflags=-buildid= -o bb_worker ./cmd/bb_worker
+      install -Dm755 bb_worker "${{targets.destdir}}/app/bb_worker"
+      install -Dm644 LICENSE "${{targets.destdir}}/usr/share/licenses/buildbarn-worker/LICENSE"
+
+test:
+  pipeline:
+    # With no configuration it says how it is run, and fails.
+    - runs: |
+        /app/bb_worker 2>&1 | grep -q 'Usage: bb_worker bb_worker.jsonnet'

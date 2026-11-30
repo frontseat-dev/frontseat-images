@@ -1,0 +1,12 @@
+# buildbarn-worker
+
+Buildbarn's worker, `bb_worker`, built from Buildbarn's source at the
+commit its scheduler's release is of (582d07f), with Frontseat's patches
+applied (`packages/buildbarn-worker`): it can record what each action
+touched of its input root and index it by a weak key (`observe=v1`), and
+run every action of a build directory in one directory of a fixed name,
+so that an action runs at the same path on every worker. Nothing else:
+`/app/bb_worker`, where Buildbarn's own `bb-worker` image has it, so the
+grid's charts take either.
+
+`ghcr.io/frontseat-dev/buildbarn-worker`
