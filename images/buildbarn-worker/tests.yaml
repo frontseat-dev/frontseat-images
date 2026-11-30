@@ -1,0 +1,15 @@
+# What the grid's charts count on (container-structure-test): bb_worker
+# where Buildbarn's image has it.
+schemaVersion: 2.0.0
+
+fileExistenceTests:
+  - name: bb_worker, where Buildbarn's image has it
+    path: /app/bb_worker
+    shouldExist: true
+    permissions: -rwxr-xr-x
+
+commandTests:
+  - name: it says how it is run
+    command: /app/bb_worker
+    expectedError: ['Usage: bb_worker bb_worker.jsonnet']
+    exitCode: 1
