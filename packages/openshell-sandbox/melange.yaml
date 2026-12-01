@@ -1,0 +1,68 @@
+# NVIDIA OpenShell's openshell-sandbox, from its source at the tag of the
+# OpenShell the stack runs, with Frontseat's patch (*.patch beside this
+# file, Apache-2.0 as OpenShell is): an IPv4-mapped loopback connect is
+# local, which an offline sandbox's dual-stack sockets need. Built as
+# upstream builds it (tasks/scripts/stage-prebuilt-binaries.sh): release
+# profile, the crate's default features, static against musl with
+# cargo-zigbuild and zig, with the Rust toolchain of its
+# rust-toolchain.toml. Wolfi's rust has no musl target, so the toolchain
+# and its musl target come from rustup, as Wolfi's spin takes its targets.
+package:
+  name: openshell-sandbox
+  version: 0.1.10
+  epoch: 0
+  description: OpenShell's sandbox, static, with an IPv4-mapped loopback fix
+  copyright:
+    - license: Apache-2.0
+
+vars:
+  # Upstream's pins (mise.toml at the tag).
+  rust: 1.95.0
+  cargo-zigbuild: 0.22.3
+
+environment:
+  contents:
+    repositories:
+      - https://packages.wolfi.dev/os
+    keyring:
+      - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+      - binutils
+      - build-base
+      - busybox
+      - ca-certificates-bundle
+      - git
+      - patch
+      - rustup
+      - zig
+
+pipeline:
+  - uses: git-checkout
+    with:
+      repository: https://github.com/NVIDIA/OpenShell
+      tag: v${{package.version}}
+      depth: -1
+      expected-commit: 152c59d3178039e3fbb4a5595f9fff7216a6be92
+  - uses: patch
+    with:
+      patches: 0001-fix-sandbox-an-IPv4-mapped-loopback-connect-is-local.patch
+  - runs: |
+      target=${{build.arch}}-unknown-linux-musl
+      rustup toolchain install ${{vars.rust}} --profile minimal --target "$target"
+      export PATH="$(dirname "$(rustup +${{vars.rust}} which cargo)"):$HOME/.cargo/bin:$PATH"
+      cargo install --locked cargo-zigbuild --version ${{vars.cargo-zigbuild}}
+      sed -E -i '/^\[workspace\.package\]/,/^\[/{s/^version[[:space:]]*=[[:space:]]*".*"/version = "${{package.version}}"/}' Cargo.toml
+      GIT_DIR=/nonexistent CARGO_INCREMENTAL=0 ZIG_GLOBAL_CACHE_DIR="$HOME/.cache/zig" \
+        cargo zigbuild --release --target "$target" -p openshell-sandbox --bin openshell-sandbox
+      binary="target/$target/release/openshell-sandbox"
+      # Static, as upstream verifies it: no interpreter, no shared library.
+      if readelf -lW "$binary" | grep -qw INTERP || readelf -dW "$binary" | grep -qw NEEDED; then
+        echo "$binary is not static" >&2
+        exit 1
+      fi
+      install -Dm555 "$binary" "${{targets.destdir}}/openshell-sandbox"
+      install -Dm644 LICENSE "${{targets.destdir}}/usr/share/licenses/openshell-sandbox/LICENSE"
+
+test:
+  pipeline:
+    - runs: /openshell-sandbox --help 2>&1 | grep -q Usage

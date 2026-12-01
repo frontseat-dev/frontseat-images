@@ -1,0 +1,23 @@
+# NVIDIA OpenShell's sandbox, with Frontseat's patch
+# (packages/openshell-sandbox): the static program a sandbox runs beneath,
+# at /openshell-sandbox, where OpenShell's own sandbox image has it, and
+# nothing else, since OpenShell mounts it into whatever image a sandbox runs.
+contents:
+  repositories:
+    - https://packages.wolfi.dev/os
+  keyring:
+    - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+  packages:
+    - openshell-sandbox
+
+entrypoint:
+  command: /openshell-sandbox
+
+# Not root, as OpenShell's own image; the compute drivers say which user a
+# sandbox runs as.
+accounts:
+  run-as: 65532:65532
+
+archs:
+  - x86_64
+  - aarch64
