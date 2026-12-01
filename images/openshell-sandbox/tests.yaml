@@ -1,0 +1,17 @@
+# What OpenShell's drivers count on (container-structure-test): the
+# sandbox where OpenShell's image has it, root's and run by anyone.
+schemaVersion: 2.0.0
+
+fileExistenceTests:
+  - name: the sandbox, where OpenShell's image has it
+    path: /openshell-sandbox
+    shouldExist: true
+    permissions: -r-xr-xr-x
+    uid: 0
+    gid: 0
+
+commandTests:
+  - name: it says how it is run
+    command: /openshell-sandbox
+    args: ['--help']
+    expectedOutput: ['Usage']
