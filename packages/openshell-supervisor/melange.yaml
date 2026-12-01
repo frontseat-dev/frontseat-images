@@ -1,0 +1,50 @@
+# NVIDIA OpenShell's openshell-supervisor, from its source at the tag of
+# the OpenShell the stack runs, with Frontseat's patch (*.patch beside this
+# file, Apache-2.0 as OpenShell is): an IPv4-mapped loopback connect is
+# local, which an offline sandbox's dual-stack sockets need. Built as
+# upstream builds it (tasks/scripts/stage-prebuilt-binaries.sh): release
+# profile, the crate's default features, against glibc, with the Rust
+# toolchain of its rust-toolchain.toml.
+package:
+  name: openshell-supervisor
+  version: 0.1.10
+  epoch: 0
+  description: OpenShell's policy and workload supervisor, with an IPv4-mapped loopback fix
+  copyright:
+    - license: Apache-2.0
+
+environment:
+  contents:
+    repositories:
+      - https://packages.wolfi.dev/os
+    keyring:
+      - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+      - build-base
+      - busybox
+      - ca-certificates-bundle
+      - cmake
+      - git
+      - patch
+      - rust-1.95
+
+pipeline:
+  - uses: git-checkout
+    with:
+      repository: https://github.com/NVIDIA/OpenShell
+      tag: v${{package.version}}
+      depth: -1
+      expected-commit: 152c59d3178039e3fbb4a5595f9fff7216a6be92
+  - uses: patch
+    with:
+      patches: 0001-fix-sandbox-an-IPv4-mapped-loopback-connect-is-local.patch
+  - runs: |
+      sed -E -i '/^\[workspace\.package\]/,/^\[/{s/^version[[:space:]]*=[[:space:]]*".*"/version = "${{package.version}}"/}' Cargo.toml
+      GIT_DIR=/nonexistent CARGO_INCREMENTAL=0 \
+        cargo build --release -p openshell-supervisor --bin openshell-supervisor
+      install -Dm755 target/release/openshell-supervisor "${{targets.destdir}}/openshell-supervisor"
+      install -Dm644 LICENSE "${{targets.destdir}}/usr/share/licenses/openshell-supervisor/LICENSE"
+
+test:
+  pipeline:
+    - runs: /openshell-supervisor --help 2>&1 | grep -q Usage

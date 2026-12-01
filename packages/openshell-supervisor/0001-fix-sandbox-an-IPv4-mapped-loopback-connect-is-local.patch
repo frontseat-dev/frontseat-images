@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: jbadeau <152763+jbadeau@users.noreply.github.com>
+Date: Tue, 1 Dec 2026 08:21:42 +0100
+Subject: [PATCH] fix(sandbox): an IPv4-mapped loopback connect is local
+
+A dual-stack socket reaches 127.0.0.1 as ::ffff:127.0.0.1, which
+Ipv6Addr::is_loopback does not count as loopback, so the broker handled
+the connect as network access and an offline sandbox refused it (.NET's
+VSTest testhost connects so). The destination is classified by its
+canonical address; it is connected as given.
+---
+ .../openshell-sandbox/src/network_broker.rs   | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/crates/openshell-sandbox/src/network_broker.rs b/crates/openshell-sandbox/src/network_broker.rs
+index abbe63df..03993d44 100644
+--- a/crates/openshell-sandbox/src/network_broker.rs
++++ b/crates/openshell-sandbox/src/network_broker.rs
+@@ -1078,8 +1078,11 @@ fn connect_socket(
+     }
+     // The metadata service lives in the supervisor, even though SDKs address
+     // it through loopback. Relay it before the ordinary local socket path.
+-    if destination.ip().is_loopback()
+-        && !openshell_core::google_cloud::is_metadata_destination(destination)
++    // An IPv4-mapped IPv6 loopback address (::ffff:127.0.0.1), which a
++    // dual-stack socket connects to, is loopback too.
++    let canonical = SocketAddr::new(destination.ip().to_canonical(), destination.port());
++    if canonical.ip().is_loopback()
++        && !openshell_core::google_cloud::is_metadata_destination(canonical)
+     {
+         if kind == InetKind::Tcp {
+             return connect_local_tcp(
+@@ -2418,6 +2421,22 @@ mod tests {
+         assert_eq!(error.raw_os_error(), Some(libc::EACCES));
+     }
+ 
++    #[test]
++    fn ipv4_mapped_loopback_connect_is_local() {
++        let (launcher, listener) = crate::linux::workload_launcher::start().unwrap();
++        let _broker = NetworkBroker::start_for_test(listener).unwrap();
++        let local_server = TcpListener::bind("127.0.0.1:0").unwrap();
++        let mapped = SocketAddr::new(
++            Ipv4Addr::LOCALHOST.to_ipv6_mapped().into(),
++            local_server.local_addr().unwrap().port(),
++        );
++        let connection = launcher
++            .execute(move || TcpStream::connect(mapped))
++            .unwrap()
++            .unwrap();
++        assert_eq!(connection.peer_addr().unwrap(), mapped);
++    }
++
+     #[test]
+     fn metadata_loopback_connect_is_relayed_to_supervisor() {
+         use std::io::{Read as _, Write as _};
+-- 
+2.50.1 (Apple Git-155)
+
