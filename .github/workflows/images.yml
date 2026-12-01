@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        name: [base, buildbarn-runner, buildbarn-worker, github-runner, node]
+        name: [base, buildbarn-runner, buildbarn-worker, github-runner, node, openshell-supervisor]
     runs-on: ubuntu-24.04
     steps:
       # buildbarn-runner, a toolchain and a desktop for UI tests, built for
