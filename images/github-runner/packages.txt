@@ -63,8 +63,8 @@ x86_64 libpcre2-8-0 10.49-r4
 x86_64 libpkgconf8 3.0.11-r1
 x86_64 libpsl 0.23.3-r5
 x86_64 libquadmath 16.2.0-r5
-x86_64 libselinux 3.11-r3
-x86_64 libsepol 3.11-r4
+x86_64 libselinux 3.12-r0
+x86_64 libsepol 3.12-r0
 x86_64 libstdc++ 16.2.0-r5
 x86_64 libstdc++-dev 16.2.0-r5
 x86_64 libunistring 1.5-r1
@@ -166,8 +166,8 @@ aarch64 libpcre2-8-0 10.49-r4
 aarch64 libpkgconf8 3.0.11-r1
 aarch64 libpsl 0.23.3-r5
 aarch64 libquadmath 16.2.0-r5
-aarch64 libselinux 3.11-r3
-aarch64 libsepol 3.11-r4
+aarch64 libselinux 3.12-r0
+aarch64 libsepol 3.12-r0
 aarch64 libstdc++ 16.2.0-r5
 aarch64 libstdc++-dev 16.2.0-r5
 aarch64 libunistring 1.5-r1
