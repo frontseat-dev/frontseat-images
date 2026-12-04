@@ -5,7 +5,7 @@ x86_64 bash-binsh 5.3-r15
 x86_64 binutils 2.47-r4
 x86_64 bubblewrap 0.13.1-r1
 x86_64 build-base 1-r11
-x86_64 ca-certificates-bundle 20261020-r1
+x86_64 ca-certificates-bundle 20261118-r0
 x86_64 coreutils 9.12-r8
 x86_64 curl 8.23.0-r5
 x86_64 cyrus-sasl-heimdal-libs 2.1.28-r59
@@ -13,7 +13,7 @@ x86_64 findutils 4.11.0-r6
 x86_64 gawk 5.4.2-r1
 x86_64 gcc 16.2.0-r5
 x86_64 gdbm 1.26-r10
-x86_64 git 2.56.1-r3
+x86_64 git 2.56.1-r4
 x86_64 glibc-2.44 2.44-r31
 x86_64 glibc-2.44-dev 2.44-r31
 x86_64 glibc-2.44-iconv-common 2.44-r31
@@ -108,7 +108,7 @@ aarch64 bash-binsh 5.3-r15
 aarch64 binutils 2.47-r4
 aarch64 bubblewrap 0.13.1-r1
 aarch64 build-base 1-r11
-aarch64 ca-certificates-bundle 20261020-r1
+aarch64 ca-certificates-bundle 20261118-r0
 aarch64 coreutils 9.12-r8
 aarch64 curl 8.23.0-r5
 aarch64 cyrus-sasl-heimdal-libs 2.1.28-r59
@@ -116,7 +116,7 @@ aarch64 findutils 4.11.0-r6
 aarch64 gawk 5.4.2-r1
 aarch64 gcc 16.2.0-r5
 aarch64 gdbm 1.26-r10
-aarch64 git 2.56.1-r3
+aarch64 git 2.56.1-r4
 aarch64 glibc-2.44 2.44-r31
 aarch64 glibc-2.44-dev 2.44-r31
 aarch64 glibc-2.44-iconv-common 2.44-r31

@@ -1,7 +1,7 @@
 # What images/buildbarn-worker/apko.yaml resolves to: arch, package, version. Written by refresh.yml.
 x86_64 buildbarn-worker 0.0.0_git20261008-r0
-x86_64 ca-certificates-bundle 20261020-r1
+x86_64 ca-certificates-bundle 20261118-r0
 x86_64 wolfi-baselayout 20230201-r31
 aarch64 buildbarn-worker 0.0.0_git20261008-r0
-aarch64 ca-certificates-bundle 20261020-r1
+aarch64 ca-certificates-bundle 20261118-r0
 aarch64 wolfi-baselayout 20230201-r31
