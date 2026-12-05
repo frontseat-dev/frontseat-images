@@ -8,7 +8,7 @@ x86_64 bash 5.3-r15
 x86_64 binutils 2.47-r4
 x86_64 brotli 1.2.1-r4
 x86_64 brotli-dev 1.2.1-r4
-x86_64 bubblewrap 0.13.1-r1
+x86_64 bubblewrap 0.13.1-r2
 x86_64 build-base 1-r11
 x86_64 busybox 1.38.0-r4
 x86_64 ca-certificates-bundle 20261118-r0
@@ -34,10 +34,10 @@ x86_64 gdk-pixbuf 2.44.8-r7
 x86_64 git 2.56.1-r4
 x86_64 git-daemon 2.56.1-r4
 x86_64 glib 2.91.0-r0
-x86_64 glibc-2.44 2.44-r31
-x86_64 glibc-2.44-dev 2.44-r31
-x86_64 glibc-2.44-iconv-common 2.44-r31
-x86_64 glibc-2.44-locale-posix 2.44-r31
+x86_64 glibc-2.44 2.44-r32
+x86_64 glibc-2.44-dev 2.44-r32
+x86_64 glibc-2.44-iconv-common 2.44-r32
+x86_64 glibc-2.44-locale-posix 2.44-r32
 x86_64 glycin-2 2.2.6-r4
 x86_64 glycin-2-libs 2.2.6-r4
 x86_64 gmp 6.3.0-r14
@@ -52,7 +52,7 @@ x86_64 isl 0.28-r7
 x86_64 keyutils-libs 1.6.3-r42
 x86_64 krb5-conf 1.0-r11
 x86_64 krb5-libs 1.22.3-r0
-x86_64 ld-linux-2.44 2.44-r31
+x86_64 ld-linux-2.44 2.44-r32
 x86_64 libLLVM-23 23.1.7-r0
 x86_64 libacl1 2.4.0-r6
 x86_64 libatk-1.0 2.62.2-r0
@@ -66,7 +66,7 @@ x86_64 libbrotlienc1 1.2.1-r4
 x86_64 libbz2-1 1.0.8-r31
 x86_64 libcap 2.78-r5
 x86_64 libcom_err 1.47.4-r6
-x86_64 libcrypt1-2.44 2.44-r31
+x86_64 libcrypt1-2.44 2.44-r32
 x86_64 libcurl-openssl4 8.23.0-r5
 x86_64 libdav1d 1.5.5-r0
 x86_64 libde265 1.1.3-r1
@@ -75,7 +75,7 @@ x86_64 libelf 0.197-r1
 x86_64 libepoxy 1.5.10-r13
 x86_64 libexpat1 2.11.0-r0
 x86_64 libfdisk 2.42.4-r4
-x86_64 libffi 3.8.2-r0
+x86_64 libffi 3.8.3-r0
 x86_64 libfontconfig1 2.18.4-r0
 x86_64 libfontenc 1.1.10-r0
 x86_64 libgcc 16.2.0-r5
@@ -92,7 +92,7 @@ x86_64 liblz4-1 1.11.1-r0
 x86_64 libmount 2.42.4-r4
 x86_64 libnghttp2-14 1.71.0-r2
 x86_64 libnspr 4.41-r0
-x86_64 libnss 3.134-r0
+x86_64 libnss 3.135-r0
 x86_64 libopenjph0.33 0.33.0-r2
 x86_64 libpciaccess 0.19-r5
 x86_64 libpcre2-8-0 10.49-r4
@@ -175,7 +175,7 @@ x86_64 openssl-3.6-libssl 3.6.5-r7
 x86_64 openssl-4.0-libcrypto 4.0.4-r0
 x86_64 openssl-4.0-libssl 4.0.4-r0
 x86_64 openssl-provider-legacy-allowed 4.1.1-r0
-x86_64 pango 1.58.2-r2
+x86_64 pango 1.58.3-r0
 x86_64 pixman 0.46.4-r11
 x86_64 pkgconf 3.0.11-r1
 x86_64 posix-cc-wrappers 2-r11
@@ -216,7 +216,7 @@ aarch64 bash 5.3-r15
 aarch64 binutils 2.47-r4
 aarch64 brotli 1.2.1-r4
 aarch64 brotli-dev 1.2.1-r4
-aarch64 bubblewrap 0.13.1-r1
+aarch64 bubblewrap 0.13.1-r2
 aarch64 build-base 1-r11
 aarch64 busybox 1.38.0-r4
 aarch64 ca-certificates-bundle 20261118-r0
@@ -242,10 +242,10 @@ aarch64 gdk-pixbuf 2.44.8-r7
 aarch64 git 2.56.1-r4
 aarch64 git-daemon 2.56.1-r4
 aarch64 glib 2.91.0-r0
-aarch64 glibc-2.44 2.44-r31
-aarch64 glibc-2.44-dev 2.44-r31
-aarch64 glibc-2.44-iconv-common 2.44-r31
-aarch64 glibc-2.44-locale-posix 2.44-r31
+aarch64 glibc-2.44 2.44-r32
+aarch64 glibc-2.44-dev 2.44-r32
+aarch64 glibc-2.44-iconv-common 2.44-r32
+aarch64 glibc-2.44-locale-posix 2.44-r32
 aarch64 glycin-2 2.2.6-r4
 aarch64 glycin-2-libs 2.2.6-r4
 aarch64 gmp 6.3.0-r14
@@ -260,7 +260,7 @@ aarch64 isl 0.28-r7
 aarch64 keyutils-libs 1.6.3-r42
 aarch64 krb5-conf 1.0-r11
 aarch64 krb5-libs 1.22.3-r0
-aarch64 ld-linux-2.44 2.44-r31
+aarch64 ld-linux-2.44 2.44-r32
 aarch64 libLLVM-23 23.1.7-r0
 aarch64 libacl1 2.4.0-r6
 aarch64 libatk-1.0 2.62.2-r0
@@ -274,7 +274,7 @@ aarch64 libbrotlienc1 1.2.1-r4
 aarch64 libbz2-1 1.0.8-r31
 aarch64 libcap 2.78-r5
 aarch64 libcom_err 1.47.4-r6
-aarch64 libcrypt1-2.44 2.44-r31
+aarch64 libcrypt1-2.44 2.44-r32
 aarch64 libcurl-openssl4 8.23.0-r5
 aarch64 libdav1d 1.5.5-r0
 aarch64 libde265 1.1.3-r1
@@ -283,7 +283,7 @@ aarch64 libelf 0.197-r1
 aarch64 libepoxy 1.5.10-r13
 aarch64 libexpat1 2.11.0-r0
 aarch64 libfdisk 2.42.4-r4
-aarch64 libffi 3.8.2-r0
+aarch64 libffi 3.8.3-r0
 aarch64 libfontconfig1 2.18.4-r0
 aarch64 libfontenc 1.1.10-r0
 aarch64 libgcc 16.2.0-r5
@@ -300,7 +300,7 @@ aarch64 liblz4-1 1.11.1-r0
 aarch64 libmount 2.42.4-r4
 aarch64 libnghttp2-14 1.71.0-r2
 aarch64 libnspr 4.41-r0
-aarch64 libnss 3.134-r0
+aarch64 libnss 3.135-r0
 aarch64 libopenjph0.33 0.33.0-r2
 aarch64 libpcre2-8-0 10.49-r4
 aarch64 libpkgconf8 3.0.11-r1
@@ -382,7 +382,7 @@ aarch64 openssl-3.6-libssl 3.6.5-r7
 aarch64 openssl-4.0-libcrypto 4.0.4-r0
 aarch64 openssl-4.0-libssl 4.0.4-r0
 aarch64 openssl-provider-legacy-allowed 4.1.1-r0
-aarch64 pango 1.58.2-r2
+aarch64 pango 1.58.3-r0
 aarch64 pixman 0.46.4-r11
 aarch64 pkgconf 3.0.11-r1
 aarch64 posix-cc-wrappers 2-r11
