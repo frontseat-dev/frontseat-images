@@ -28,8 +28,8 @@ x86_64 libunistring 1.5-r1
 x86_64 libverto 0.3.2-r12
 x86_64 libxcrypt 4.5.2-r8
 x86_64 lmdb 0.9.35-r4
-x86_64 ncurses 6.6.20261128-r0
-x86_64 ncurses-terminfo-base 6.6.20261128-r0
+x86_64 ncurses 6.6.20261205-r0
+x86_64 ncurses-terminfo-base 6.6.20261205-r0
 x86_64 nghttp3 1.19.0-r1
 x86_64 ngtcp2 1.26.0-r1
 x86_64 openssl-4.0-libcrypto 4.0.4-r0
@@ -69,8 +69,8 @@ aarch64 libunistring 1.5-r1
 aarch64 libverto 0.3.2-r12
 aarch64 libxcrypt 4.5.2-r8
 aarch64 lmdb 0.9.35-r4
-aarch64 ncurses 6.6.20261128-r0
-aarch64 ncurses-terminfo-base 6.6.20261128-r0
+aarch64 ncurses 6.6.20261205-r0
+aarch64 ncurses-terminfo-base 6.6.20261205-r0
 aarch64 nghttp3 1.19.0-r1
 aarch64 ngtcp2 1.26.0-r1
 aarch64 openssl-4.0-libcrypto 4.0.4-r0
