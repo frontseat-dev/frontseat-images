@@ -1,7 +1,7 @@
 # mise's own release binary, until Wolfi has it (README.md).
 package:
   name: mise
-  version: 2026.11.2
+  version: 2026.12.4
   epoch: 0
   description: The front-end to your dev env
   copyright:
@@ -21,12 +21,12 @@ pipeline:
     uses: fetch
     with:
       uri: https://github.com/jdx/mise/releases/download/v${{package.version}}/mise-v${{package.version}}-linux-arm64.tar.gz
-      expected-sha256: 4d69f304a1501441cf455f6c7f96b117a10c27a568cdda3b5d1fa8e67476b038
+      expected-sha256: 53ba2d5404d24c1550c00c6d86efee3e584cdf8290cbd0457047444e140ed03a
   - if: ${{build.arch}} == 'x86_64'
     uses: fetch
     with:
       uri: https://github.com/jdx/mise/releases/download/v${{package.version}}/mise-v${{package.version}}-linux-x64.tar.gz
-      expected-sha256: c914dc3be1ad3588c3a7fa8ddae86c65e77eaf1777aa4a900c215e467f4c94a4
+      expected-sha256: 6f3fd79e95ef42069f7e4b0508a2d41d4f881ed5249b4d8dd9e26330310c828b
   - runs: |
       install -Dm755 bin/mise "${{targets.destdir}}/usr/bin/mise"
       install -Dm644 LICENSE "${{targets.destdir}}/usr/share/licenses/mise/LICENSE"

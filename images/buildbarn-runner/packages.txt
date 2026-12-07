@@ -156,7 +156,7 @@ x86_64 make 4.4.1-r16
 x86_64 mcookie 2.42.4-r4
 x86_64 mesa-gbm 26.3.1-r1
 x86_64 mesa-libgallium 26.3.1-r1
-x86_64 mise 2026.11.2-r0
+x86_64 mise 2026.12.4-r0
 x86_64 mount 2.42.4-r4
 x86_64 mpc 1.4.1-r4
 x86_64 mpdecimal 4.0.1-r7
@@ -363,7 +363,7 @@ aarch64 make 4.4.1-r16
 aarch64 mcookie 2.42.4-r4
 aarch64 mesa-gbm 26.3.1-r1
 aarch64 mesa-libgallium 26.3.1-r1
-aarch64 mise 2026.11.2-r0
+aarch64 mise 2026.12.4-r0
 aarch64 mount 2.42.4-r4
 aarch64 mpc 1.4.1-r4
 aarch64 mpdecimal 4.0.1-r7
