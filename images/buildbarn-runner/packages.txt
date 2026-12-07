@@ -136,7 +136,7 @@ x86_64 libxfont 2.0.10-r0
 x86_64 libxft 2.3.9-r9
 x86_64 libxi6 1.8.4-r2
 x86_64 libxinerama-libs 1.1.6-r8
-x86_64 libxkbcommon 1.13.2-r5
+x86_64 libxkbcommon 1.13.3-r0
 x86_64 libxkbfile 1.2.0-r6
 x86_64 libxml2-16 2.15.4-r6
 x86_64 libxml2-2.13-2 2.13.9-r5
@@ -343,7 +343,7 @@ aarch64 libxfont 2.0.10-r0
 aarch64 libxft 2.3.9-r9
 aarch64 libxi6 1.8.4-r2
 aarch64 libxinerama-libs 1.1.6-r8
-aarch64 libxkbcommon 1.13.2-r5
+aarch64 libxkbcommon 1.13.3-r0
 aarch64 libxkbfile 1.2.0-r6
 aarch64 libxml2-16 2.15.4-r6
 aarch64 libxml2-2.13-2 2.13.9-r5
