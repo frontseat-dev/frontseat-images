@@ -1,7 +1,11 @@
 # NVIDIA OpenShell's openshell-sandbox, from its source at the tag of the
-# OpenShell the stack runs, with Frontseat's patch (*.patch beside this
+# OpenShell the stack runs, with Frontseat's patches (*.patch beside this
 # file, Apache-2.0 as OpenShell is): an IPv4-mapped loopback connect is
-# local, which an offline sandbox's dual-stack sockets need. Built as
+# local, which an offline sandbox's dual-stack sockets need; and a
+# workload may signal a process group of its own (kill(0), kill(-pgid)),
+# which job control, a server ending its workers and PostgreSQL's
+# pg_terminate_backend need, while the sandbox's own group and the
+# broadcast stay refused. Built as
 # upstream builds it (tasks/scripts/stage-prebuilt-binaries.sh): release
 # profile, the crate's default features, static against musl with
 # cargo-zigbuild and zig, with the Rust toolchain of its
@@ -10,8 +14,8 @@
 package:
   name: openshell-sandbox
   version: 0.1.10
-  epoch: 0
-  description: OpenShell's sandbox, static, with an IPv4-mapped loopback fix
+  epoch: 1
+  description: OpenShell's sandbox, static, with Frontseat's loopback and group-signal fixes
   copyright:
     - license: Apache-2.0
 
@@ -45,7 +49,9 @@ pipeline:
       expected-commit: 152c59d3178039e3fbb4a5595f9fff7216a6be92
   - uses: patch
     with:
-      patches: 0001-fix-sandbox-an-IPv4-mapped-loopback-connect-is-local.patch
+      patches: >-
+        0001-fix-sandbox-an-IPv4-mapped-loopback-connect-is-local.patch
+        0002-fix-sandbox-a-workload-may-signal-a-process-group-of-its-own.patch
   - runs: |
       target=${{build.arch}}-unknown-linux-musl
       rustup toolchain install ${{vars.rust}} --profile minimal --target "$target"

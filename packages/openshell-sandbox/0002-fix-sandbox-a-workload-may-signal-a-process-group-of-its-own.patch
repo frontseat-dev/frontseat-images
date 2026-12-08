@@ -1,0 +1,525 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: jbadeau <152763+jbadeau@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 13:21:53 +0100
+Subject: [PATCH] fix(sandbox): a workload may signal a process group of its
+ own
+
+The child filter refused kill() with PID zero or a negative PID outright,
+so valid POSIX code failed with EPERM inside every sandbox: a job's stop,
+a server ending its workers' group (kill(-pgid)), PostgreSQL's
+pg_terminate_backend. What the rule protects is the trusted sandbox,
+which shares the workload's UID and PID namespace.
+
+A group kill now reaches the broker, as a positive one does. The broker
+refuses the sandbox's own process group, by number or by PID zero from a
+caller in it, a group outside the PID namespace, and the broadcast (-1);
+any other group is continued, so the kernel delivers it with the
+workload's credentials, and within any Landlock domain the workload made
+for itself (the sandbox's own sets no signal scope). The child filter
+refuses, by exact value known when it is built, the broadcast, the
+sandbox's group, and setpgid() into that group, so no workload process
+joins it between the broker's check and delivery. A child without a
+broker keeps the blanket refusal. rt_sigqueueinfo, which never names a
+group, keeps it too.
+---
+ .../src/linux/child_seccomp.rs                | 129 ++++++++-
+ .../src/linux/process_signal.rs               | 263 +++++++++++++++++-
+ 2 files changed, 377 insertions(+), 15 deletions(-)
+
+diff --git a/crates/openshell-sandbox/src/linux/child_seccomp.rs b/crates/openshell-sandbox/src/linux/child_seccomp.rs
+index 1d374441..8dbd799b 100644
+--- a/crates/openshell-sandbox/src/linux/child_seccomp.rs
++++ b/crates/openshell-sandbox/src/linux/child_seccomp.rs
+@@ -38,6 +38,9 @@ const F_SETSIG_COMMAND: u32 = 10;
+ const F_SETOWN_EX_COMMAND: u32 = 15;
+ const FIOSETOWN_REQUEST: u32 = 0x8901;
+ const SIOCSPGRP_REQUEST: u32 = 0x8902;
++/// `kill(-1, ...)`: every process the caller may signal, as the low word of
++/// the PID argument the kernel reads.
++const BROADCAST_PID: u32 = u32::MAX;
+ const CLONE_NAMESPACE_FLAGS: u32 = (libc::CLONE_NEWCGROUP
+     | libc::CLONE_NEWIPC
+     | libc::CLONE_NEWNET
+@@ -135,6 +138,13 @@ pub fn mark_inherited_descriptors_close_on_exec() -> io::Result<()> {
+ /// the `sched_set*` calls, and `setpriority`, which are otherwise mediated by
+ /// the broker so the workload can still reconfigure its own thread group.
+ ///
++/// A `kill` of a process group (PID zero or a negative PID) is the broker's to
++/// decide, as it decides a group's member: this program refuses only what it
++/// can name alone, the broadcast (-1) and the trusted sandbox's own process
++/// group by its number, and refuses `setpgid` into that group, so no workload
++/// process ever joins it. The program is built by the sandbox before `fork`,
++/// so the caller's process group is the trusted one.
++///
+ /// The child must inherit [`install_workload_listener`]: this program alone
+ /// lets those calls reach any other same-UID task. A child without that
+ /// listener takes [`prepare_without_broker`] instead.
+@@ -270,17 +280,46 @@ fn build(sandbox_tgid: u32, mediation: Mediation) -> io::Result<ChildHardeningPr
+             }
+         }
+     }
+-    for syscall in [libc::SYS_kill, libc::SYS_rt_sigqueueinfo] {
+-        // PID zero targets the caller's process group. Deny it even though
+-        // OpenShell normally gives each workload a dedicated process group:
+-        // an untrusted child can otherwise rejoin a trusted group first.
+-        append_argument_equal_deny(&mut instructions, syscall, 0, 0)?;
++    // PID zero targets the caller's process group, a negative PID another
++    // process group, and -1 every process the caller may signal. Stopping a
++    // job, a server ending its workers' group, and a database ending a
++    // backend all signal a group, so a group of the workload's own is its to
++    // signal: the trusted sandbox workers are never in one.
++    let sandbox_group = trusted_process_group();
++    match mediation {
++        Mediation::Brokered => {
++            // The broker refuses the trusted group, which PID zero names when
++            // the caller is in it, and lets the kernel deliver any other as the
++            // workload's own signal. This program refuses what it can name
++            // alone: the broadcast, and the trusted group by its number.
++            append_argument_equal_deny(&mut instructions, libc::SYS_kill, 0, BROADCAST_PID)?;
++            if sandbox_group != 0 {
++                append_argument_equal_deny(
++                    &mut instructions,
++                    libc::SYS_kill,
++                    0,
++                    sandbox_group.wrapping_neg(),
++                )?;
++            }
++        }
++        Mediation::Unbrokered => {
++            // Nothing checks which group PID zero names for such a child.
++            append_argument_equal_deny(&mut instructions, libc::SYS_kill, 0, 0)?;
++            append_argument_masked_deny(&mut instructions, libc::SYS_kill, 0, 1 << 31)?;
++        }
+     }
+-    // Negative PID arguments target process groups or every signalable
+-    // process. The workload never needs that authority and must not be able
+-    // to include the trusted sandbox workers in a broad signal operation.
+-    append_argument_masked_deny(&mut instructions, libc::SYS_kill, 0, 1 << 31)?;
++    // A queued signal never names a group: Linux answers a PID that is not
++    // positive with ESRCH, which is refused here before it is looked up.
++    append_argument_equal_deny(&mut instructions, libc::SYS_rt_sigqueueinfo, 0, 0)?;
+     append_argument_masked_deny(&mut instructions, libc::SYS_rt_sigqueueinfo, 0, 1 << 31)?;
++    // OpenShell gives each workload a process group or a session of its own,
++    // and no workload process may join the trusted group afterwards: a group
++    // signal never reaches the sandbox, whichever group the broker let
++    // through. A group outside the workload's PID namespace reads as zero and
++    // cannot be named, so there is nothing to refuse then.
++    if sandbox_group != 0 {
++        append_argument_equal_deny(&mut instructions, libc::SYS_setpgid, 1, sandbox_group)?;
++    }
+ 
+     // The ordinary workload filter is installed after this program and owns
+     // the final ban on further seccomp installation. Blocking it here would
+@@ -380,6 +419,14 @@ fn append_argument_masked_deny(
+     Ok(())
+ }
+ 
++/// The process group of the calling sandbox, as its workload's PID namespace
++/// numbers it; zero when that group is outside the namespace.
++fn trusted_process_group() -> u32 {
++    // SAFETY: getpgrp takes no arguments and cannot fail.
++    let group = unsafe { libc::getpgrp() };
++    u32::try_from(group).unwrap_or(0)
++}
++
+ fn syscall_number(syscall: i64) -> io::Result<u32> {
+     u32::try_from(syscall)
+         .map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, "negative syscall number"))
+@@ -526,17 +573,25 @@ mod tests {
+             {
+                 unsafe { libc::_exit(4) };
+             }
+-            if unsafe { libc::kill(0, 0) } != -1
++            // The broadcast reaches the sandbox wherever it is.
++            if unsafe { libc::kill(-1, 0) } != -1
+                 || io::Error::last_os_error().raw_os_error() != Some(libc::EPERM)
+             {
+                 unsafe { libc::_exit(10) };
+             }
+-            let sandbox_group = -unsafe { libc::getpgrp() };
+-            if unsafe { libc::kill(sandbox_group, 0) } != -1
++            // This child was forked into the sandbox's own process group.
++            let sandbox_group = unsafe { libc::getpgrp() };
++            if unsafe { libc::kill(-sandbox_group, 0) } != -1
+                 || io::Error::last_os_error().raw_os_error() != Some(libc::EPERM)
+             {
+                 unsafe { libc::_exit(7) };
+             }
++            // Joining the trusted group would make PID zero name it.
++            if unsafe { libc::setpgid(0, sandbox_group) } != -1
++                || io::Error::last_os_error().raw_os_error() != Some(libc::EPERM)
++            {
++                unsafe { libc::_exit(13) };
++            }
+             if unsafe { libc::syscall(libc::SYS_prlimit64, sandbox_tgid, libc::RLIMIT_CORE, 0, 0) }
+                 != -1
+                 || io::Error::last_os_error().raw_os_error() != Some(libc::EPERM)
+@@ -660,6 +715,45 @@ mod tests {
+         assert_eq!(libc::WEXITSTATUS(status), 0);
+     }
+ 
++    /// A group of the workload's own is the broker's to decide, so the program
++    /// lets a signal to it through, by PID zero and by its number, once the
++    /// child has a process group of its own, as every workload does.
++    #[test]
++    fn filter_leaves_signals_to_a_workload_group_to_the_broker() {
++        // SAFETY: the child uses only raw syscalls after fork and exits with
++        // `_exit`, so it does not run copied Rust cleanup state.
++        let child = unsafe { libc::fork() };
++        assert!(child >= 0, "fork: {}", io::Error::last_os_error());
++        if child == 0 {
++            let sandbox_tgid = unsafe { libc::getppid() };
++            // Built while the child is still in the sandbox's group, as the
++            // sandbox builds it before `fork`.
++            let Ok(mut filter) = prepare(u32::try_from(sandbox_tgid).unwrap_or(0)) else {
++                unsafe { libc::_exit(1) };
++            };
++            if unsafe { libc::setpgid(0, 0) } != 0 {
++                unsafe { libc::_exit(2) };
++            }
++            if filter.install().is_err() {
++                unsafe { libc::_exit(3) };
++            }
++            // SAFETY: signal zero only checks that the group may be signalled.
++            if unsafe { libc::kill(0, 0) } != 0 {
++                unsafe { libc::_exit(4) };
++            }
++            if unsafe { libc::kill(-libc::getpid(), 0) } != 0 {
++                unsafe { libc::_exit(5) };
++            }
++            unsafe { libc::_exit(0) };
++        }
++
++        let mut status = 0;
++        // SAFETY: `child` names our live direct child and status is writable.
++        assert_eq!(unsafe { libc::waitpid(child, &raw mut status, 0) }, child);
++        assert!(libc::WIFEXITED(status));
++        assert_eq!(libc::WEXITSTATUS(status), 0);
++    }
++
+     /// Without a broker the program alone narrows the target: only `pid == 0`
+     /// passes, even for the child's own PID, and `setpriority` is denied.
+     #[test]
+@@ -719,6 +813,17 @@ mod tests {
+                 {
+                     libc::_exit(7);
+                 }
++                // Nothing checks which group a signal names for such a child.
++                if libc::kill(0, 0) != -1
++                    || io::Error::last_os_error().raw_os_error() != Some(libc::EPERM)
++                {
++                    libc::_exit(8);
++                }
++                if libc::kill(-libc::getpgrp(), 0) != -1
++                    || io::Error::last_os_error().raw_os_error() != Some(libc::EPERM)
++                {
++                    libc::_exit(9);
++                }
+             }
+             unsafe { libc::_exit(0) };
+         }
+diff --git a/crates/openshell-sandbox/src/linux/process_signal.rs b/crates/openshell-sandbox/src/linux/process_signal.rs
+index c77a7975..9efcfaf6 100644
+--- a/crates/openshell-sandbox/src/linux/process_signal.rs
++++ b/crates/openshell-sandbox/src/linux/process_signal.rs
+@@ -18,6 +18,16 @@
+ //! window as the `tkill` resolve-then-continue precedent below: the target is in
+ //! the caller's own thread group, and the trusted sandbox leader stays excluded
+ //! by the earlier `retain_signal_target` deny.
++//!
++//! A `kill` of a process group, by PID zero or a negative PID, is continued too
++//! unless it names the trusted sandbox's own group, and the broadcast (-1) is
++//! refused. A group is named by a number that no reuse moves: the sandbox never
++//! leaves its group, and the child filter keeps every workload process from
++//! joining it, so a group that is not the sandbox's when it is checked never
++//! holds the sandbox when the kernel delivers. The kernel then checks the
++//! signal as the workload's own: its credentials apply to each member, and
++//! so does any Landlock domain the workload made for itself (the sandbox's
++//! own ruleset sets no signal scope).
+ 
+ #![allow(unsafe_code)]
+ 
+@@ -33,9 +43,11 @@ use crate::linux::task_memory;
+ ///
+ /// The sandbox and workload must use the same procfs/PID namespace. The
+ /// sandbox TGID remains live throughout delivery, so an excluded numeric TGID
+-/// cannot be reused. Group/broadcast signaling remains deliberately denied.
+-/// Plain kill is broker-originated; queued signals retain their supplied
+-/// siginfo. Kernel signal permission and siginfo checks still apply.
++/// cannot be reused. A group `kill` is continued unless it names the sandbox's
++/// own group (`mediate_group_signal`); broadcast signaling and a queued
++/// signal to a group remain denied. Plain kill is broker-originated; queued
++/// signals retain their supplied siginfo. Kernel signal permission and siginfo
++/// checks still apply.
+ pub fn mediate_process_signal(
+     listener: &NotificationListener,
+     notification: Notification,
+@@ -45,6 +57,16 @@ pub fn mediate_process_signal(
+     listener.validate_id(notification.id)?;
+     let target = scalar_int(notification.args[0]);
+     let signal = scalar_int(notification.args[1]);
++    if target <= 0 && i64::from(notification.syscall) == libc::SYS_kill {
++        return mediate_group_signal(
++            listener,
++            notification,
++            target,
++            signal,
++            sandbox_tgid,
++            workload_frozen,
++        );
++    }
+     if target <= 0 || !(0..=64).contains(&signal) {
+         return Err(io::Error::from_raw_os_error(if target <= 0 {
+             libc::EPERM
+@@ -110,6 +132,52 @@ pub fn mediate_process_signal(
+     listener.respond_value(notification.id, 0)
+ }
+ 
++/// Continue a `kill` of a process group the trusted sandbox is not in.
++///
++/// PID zero names the caller's group, a negative PID the group it negates.
++/// The sandbox's own group is refused, and so is a group outside the
++/// workload's PID namespace, which reads as zero and could be the sandbox's.
++/// The broadcast (-1) reaches the sandbox wherever it is and is refused.
++/// Another thread of the caller may change its group before the kernel
++/// delivers, but never into the sandbox's: the child filter refuses that
++/// `setpgid`.
++fn mediate_group_signal(
++    listener: &NotificationListener,
++    notification: Notification,
++    target: i32,
++    signal: i32,
++    sandbox_tgid: u32,
++    workload_frozen: &AtomicBool,
++) -> io::Result<()> {
++    if target == -1 {
++        return Err(io::Error::from_raw_os_error(libc::EPERM));
++    }
++    if !(0..=64).contains(&signal) {
++        return Err(io::Error::from_raw_os_error(libc::EINVAL));
++    }
++    let group = if target == 0 {
++        process_group_id(notification.tid)?
++    } else {
++        target.unsigned_abs()
++    };
++    if group == 0 || group == process_group_id(sandbox_tgid)? {
++        return Err(io::Error::from_raw_os_error(libc::EPERM));
++    }
++    listener.validate_id(notification.id)?;
++    refuse_resume_while_frozen(signal, workload_frozen)?;
++    listener.respond_continue(notification.id)
++}
++
++/// The process group of a task, as this PID namespace numbers it; zero for a
++/// group outside it.
++fn process_group_id(tid: u32) -> io::Result<u32> {
++    let tid = libc::pid_t::try_from(tid).map_err(|_| io::Error::from_raw_os_error(libc::ESRCH))?;
++    // SAFETY: getpgid takes a scalar and reads no caller memory. A thread's
++    // ID names its thread group's process group.
++    let group = unsafe { libc::getpgid(tid) };
++    u32::try_from(group).map_err(|_| io::Error::last_os_error())
++}
++
+ /// Continue a thread-directed signal (`tkill`, `tgkill`,
+ /// `rt_tgsigqueueinfo`) aimed at an untrusted workload thread.
+ ///
+@@ -1027,6 +1095,195 @@ mod tests {
+         assert!(!target.wait().unwrap().success(), "target survived SIGTERM");
+     }
+ 
++    /// Signal the child's own process group, by PID zero and by its number,
++    /// and wait for each delivery.
++    ///
++    /// The child first takes a group of its own, as the sandbox gives every
++    /// workload. SIGALRM bounds each wait.
++    fn own_group_signal_child(read_fd: libc::c_int, write_fd: libc::c_int) -> ! {
++        // SAFETY: only async-signal-safe libc calls run here and no Rust
++        // cleanup follows `fork`.
++        unsafe {
++            REPORT_PIPE.store(write_fd, Ordering::Relaxed);
++            if libc::setpgid(0, 0) != 0 {
++                libc::_exit(1);
++            }
++            let mut action: libc::sigaction = std::mem::zeroed();
++            action.sa_sigaction = note_delivery as *const () as libc::sighandler_t;
++            action.sa_flags = libc::SA_SIGINFO | libc::SA_RESTART;
++            libc::sigemptyset(&raw mut action.sa_mask);
++            if libc::sigaction(libc::SIGUSR1, &raw const action, std::ptr::null_mut()) != 0 {
++                libc::_exit(2);
++            }
++            libc::alarm(10);
++            let own_group = -libc::c_long::from(libc::getpid());
++            for (target, failure) in [(0, 3), (own_group, 5)] {
++                if libc::syscall(libc::SYS_kill, target, libc::c_long::from(libc::SIGUSR1)) != 0 {
++                    libc::_exit(failure);
++                }
++                let mut seen = [0_u8; 1];
++                if libc::read(read_fd, seen.as_mut_ptr().cast(), 1) != 1 {
++                    libc::_exit(failure + 1);
++                }
++            }
++            libc::_exit(0);
++        }
++    }
++
++    /// Ask, with signal zero, to signal the sandbox's own process group, by
++    /// PID zero and by its number, and every process: each must be refused.
++    ///
++    /// The child stays in the group of the test process, which stands for the
++    /// sandbox. Signal zero delivers nothing, so a regression signals no one.
++    fn sandbox_group_signal_child() -> ! {
++        // SAFETY: kill takes scalar arguments; only async-signal-safe libc
++        // calls run here and no Rust cleanup follows `fork`.
++        unsafe {
++            let sandbox_group = -libc::c_long::from(libc::getpgrp());
++            for (target, failure) in [(0, 1), (sandbox_group, 2), (-1, 3)] {
++                if libc::syscall(libc::SYS_kill, target, 0) != -1
++                    || *libc::__errno_location() != libc::EPERM
++                {
++                    libc::_exit(failure);
++                }
++            }
++            libc::_exit(0);
++        }
++    }
++
++    /// A signal to a process group of the workload's own is continued, so the
++    /// kernel delivers it as the workload's: by PID zero and by the group's
++    /// number alike.
++    #[test]
++    fn own_group_signal_is_continued_to_the_kernel() {
++        let mut descriptors = [0_i32; 2];
++        // SAFETY: pipe fills both entries of the live array with new FDs.
++        assert_eq!(
++            unsafe { libc::pipe(descriptors.as_mut_ptr()) },
++            0,
++            "pipe failed"
++        );
++        let [read_fd, write_fd] = descriptors;
++
++        let (launcher, listener) =
++            crate::linux::workload_launcher::start().expect("start launcher");
++        let child =
++            launch_filtered_child(&launcher, move || own_group_signal_child(read_fd, write_fd));
++        assert!(child > 0, "fork failed");
++        // SAFETY: the child holds its own inherited descriptors.
++        unsafe {
++            libc::close(read_fd);
++            libc::close(write_fd);
++        }
++
++        for target in [0, -child] {
++            let notification = listener.receive().expect("receive group kill");
++            assert_eq!(i64::from(notification.syscall), libc::SYS_kill);
++            assert_eq!(scalar_int(notification.args[0]), target);
++            mediate_process_signal(
++                &listener,
++                notification,
++                std::process::id(),
++                &AtomicBool::new(false),
++            )
++            .expect("own group mediation");
++        }
++
++        let mut status = 0;
++        // SAFETY: the child is this test's direct descendant.
++        assert_eq!(
++            unsafe { libc::waitpid(child, &raw mut status, 0) },
++            child,
++            "waitpid failed"
++        );
++        assert!(
++            libc::WIFEXITED(status) && libc::WEXITSTATUS(status) == 0,
++            "child did not observe the signals sent to its own group: {status}"
++        );
++    }
++
++    /// The sandbox's own process group, and every process, stay refused.
++    #[test]
++    fn sandbox_group_and_broadcast_signals_are_refused() {
++        let (launcher, listener) =
++            crate::linux::workload_launcher::start().expect("start launcher");
++        let child = launch_filtered_child(&launcher, || sandbox_group_signal_child());
++        assert!(child > 0, "fork failed");
++
++        for _ in 0..3 {
++            let notification = listener.receive().expect("receive group kill");
++            assert_eq!(i64::from(notification.syscall), libc::SYS_kill);
++            let error = mediate_process_signal(
++                &listener,
++                notification,
++                std::process::id(),
++                &AtomicBool::new(false),
++            )
++            .unwrap_err();
++            assert_eq!(error.raw_os_error(), Some(libc::EPERM));
++            listener
++                .respond_errno(notification.id, libc::EPERM)
++                .unwrap();
++        }
++
++        let mut status = 0;
++        // SAFETY: the child is this test's direct descendant.
++        assert_eq!(
++            unsafe { libc::waitpid(child, &raw mut status, 0) },
++            child,
++            "waitpid failed"
++        );
++        assert!(
++            libc::WIFEXITED(status) && libc::WEXITSTATUS(status) == 0,
++            "child was not refused every signal to the sandbox: {status}"
++        );
++    }
++
++    /// While the workload is frozen, it cannot resume a group of its own.
++    #[test]
++    fn own_group_resume_is_refused_while_frozen() {
++        let (launcher, listener) =
++            crate::linux::workload_launcher::start().expect("start launcher");
++        let child = launch_filtered_child(&launcher, || {
++            // SAFETY: only async-signal-safe libc calls run here and no Rust
++            // cleanup follows `fork`.
++            unsafe {
++                if libc::setpgid(0, 0) != 0 {
++                    libc::_exit(1);
++                }
++                let refused = libc::syscall(libc::SYS_kill, 0, libc::SIGCONT) == -1
++                    && *libc::__errno_location() == libc::EPERM;
++                libc::_exit(if refused { 0 } else { 2 });
++            }
++        });
++        assert!(child > 0, "fork failed");
++
++        let notification = listener.receive().expect("receive group kill");
++        let error = mediate_process_signal(
++            &listener,
++            notification,
++            std::process::id(),
++            &AtomicBool::new(true),
++        )
++        .unwrap_err();
++        assert_eq!(error.raw_os_error(), Some(libc::EPERM));
++        listener
++            .respond_errno(notification.id, libc::EPERM)
++            .unwrap();
++
++        let mut status = 0;
++        // SAFETY: the child is this test's direct descendant.
++        assert_eq!(
++            unsafe { libc::waitpid(child, &raw mut status, 0) },
++            child,
++            "waitpid failed"
++        );
++        assert!(
++            libc::WIFEXITED(status) && libc::WEXITSTATUS(status) == 0,
++            "child resumed its group while frozen: {status}"
++        );
++    }
++
+     #[test]
+     fn rejects_live_sandbox_worker_tid() {
+         let sandbox_tgid = std::process::id();
+-- 
+2.50.1 (Apple Git-155)
+
