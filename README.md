@@ -16,7 +16,7 @@
 - **`node`**: `base` with Node.js, for Frontseat's web services.
 - **`buildbarn-runner`**: `base` with the tools build actions run with.
 - **`buildbarn-worker`**: Buildbarn's worker, with Frontseat's patches: it records what an action touched and runs it at one path on every worker.
-- **`openshell-sandbox`**: OpenShell's sandbox, with Frontseat's patch: an IPv4-mapped loopback connect is local.
+- **`openshell-sandbox`**: OpenShell's sandbox, with Frontseat's patches: an IPv4-mapped loopback connect is local, and a workload may signal a process group of its own.
 - **`github-runner`**: `base` with the GitHub Actions runner.
 
 Each is published at `ghcr.io/frontseat-dev/<name>`.
