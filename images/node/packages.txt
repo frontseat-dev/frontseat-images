@@ -44,7 +44,7 @@ x86_64 openssl-4.0-libcrypto 4.0.4-r0
 x86_64 openssl-4.0-libssl 4.0.4-r0
 x86_64 openssl-provider-legacy-allowed 4.1.1-r0
 x86_64 readline 8.3-r4
-x86_64 sqlite-libs 3.54.1-r1
+x86_64 sqlite-libs 3.55.0-r0
 x86_64 tzdata 2026f-r1
 x86_64 wolfi-baselayout 20230201-r31
 x86_64 zlib 1.4-r0
@@ -93,7 +93,7 @@ aarch64 openssl-4.0-libcrypto 4.0.4-r0
 aarch64 openssl-4.0-libssl 4.0.4-r0
 aarch64 openssl-provider-legacy-allowed 4.1.1-r0
 aarch64 readline 8.3-r4
-aarch64 sqlite-libs 3.54.1-r1
+aarch64 sqlite-libs 3.55.0-r0
 aarch64 tzdata 2026f-r1
 aarch64 wolfi-baselayout 20230201-r31
 aarch64 zlib 1.4-r0

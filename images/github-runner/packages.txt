@@ -98,7 +98,7 @@ x86_64 posix-libc-utils-2.44 2.44-r32
 x86_64 posix-libc-utils-bin-2.44 2.44-r32
 x86_64 readline 8.3-r4
 x86_64 sed 4.10-r6
-x86_64 sqlite-libs 3.54.1-r1
+x86_64 sqlite-libs 3.55.0-r0
 x86_64 tzdata 2026f-r1
 x86_64 wolfi-baselayout 20230201-r31
 x86_64 zlib 1.4-r0
@@ -201,7 +201,7 @@ aarch64 posix-libc-utils-2.44 2.44-r32
 aarch64 posix-libc-utils-bin-2.44 2.44-r32
 aarch64 readline 8.3-r4
 aarch64 sed 4.10-r6
-aarch64 sqlite-libs 3.54.1-r1
+aarch64 sqlite-libs 3.55.0-r0
 aarch64 tzdata 2026f-r1
 aarch64 wolfi-baselayout 20230201-r31
 aarch64 zlib 1.4-r0
