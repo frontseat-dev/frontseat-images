@@ -16,7 +16,7 @@ x86_64 libbrotlidec1 1.2.1-r4
 x86_64 libbrotlienc1 1.2.1-r4
 x86_64 libcom_err 1.47.4-r6
 x86_64 libcrypt1-2.44 2.44-r32
-x86_64 libcurl-openssl4 8.23.0-r5
+x86_64 libcurl-openssl4 8.24.0-r0
 x86_64 libexpat1 2.11.0-r0
 x86_64 libgcc 16.2.0-r5
 x86_64 libidn2 2.3.8-r13
@@ -32,8 +32,8 @@ x86_64 ncurses 6.6.20261205-r0
 x86_64 ncurses-terminfo-base 6.6.20261205-r0
 x86_64 nghttp3 1.19.0-r1
 x86_64 ngtcp2 1.26.0-r1
-x86_64 openssl-4.0-libcrypto 4.0.4-r0
-x86_64 openssl-4.0-libssl 4.0.4-r0
+x86_64 openssl-4.0-libcrypto 4.0.4-r1
+x86_64 openssl-4.0-libssl 4.0.4-r1
 x86_64 openssl-provider-legacy-allowed 4.1.1-r0
 x86_64 readline 8.3-r4
 x86_64 sqlite-libs 3.55.0-r0
@@ -57,7 +57,7 @@ aarch64 libbrotlidec1 1.2.1-r4
 aarch64 libbrotlienc1 1.2.1-r4
 aarch64 libcom_err 1.47.4-r6
 aarch64 libcrypt1-2.44 2.44-r32
-aarch64 libcurl-openssl4 8.23.0-r5
+aarch64 libcurl-openssl4 8.24.0-r0
 aarch64 libexpat1 2.11.0-r0
 aarch64 libgcc 16.2.0-r5
 aarch64 libidn2 2.3.8-r13
@@ -73,8 +73,8 @@ aarch64 ncurses 6.6.20261205-r0
 aarch64 ncurses-terminfo-base 6.6.20261205-r0
 aarch64 nghttp3 1.19.0-r1
 aarch64 ngtcp2 1.26.0-r1
-aarch64 openssl-4.0-libcrypto 4.0.4-r0
-aarch64 openssl-4.0-libssl 4.0.4-r0
+aarch64 openssl-4.0-libcrypto 4.0.4-r1
+aarch64 openssl-4.0-libssl 4.0.4-r1
 aarch64 openssl-provider-legacy-allowed 4.1.1-r0
 aarch64 readline 8.3-r4
 aarch64 sqlite-libs 3.55.0-r0
