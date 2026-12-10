@@ -57,7 +57,7 @@ x86_64 libicu79 79.1-r3
 x86_64 libidn2 2.3.8-r13
 x86_64 libjq1 1.8.2-r5
 x86_64 libksba 1.9.2-r0
-x86_64 libldap-2.7 2.7.2-r1
+x86_64 libldap-2.7 2.7.2-r2
 x86_64 libnghttp2-14 1.71.0-r2
 x86_64 libpcre2-8-0 10.49-r4
 x86_64 libpkgconf8 3.0.11-r1
@@ -89,8 +89,8 @@ x86_64 openssf-compiler-options 20250904-r12
 x86_64 openssh-client 10.6_p2-r0
 x86_64 openssl-3.6-libcrypto 3.6.5-r7
 x86_64 openssl-3.6-libssl 3.6.5-r7
-x86_64 openssl-4.0-libcrypto 4.0.4-r1
-x86_64 openssl-4.0-libssl 4.0.4-r1
+x86_64 openssl-4.0-libcrypto 4.0.4-r2
+x86_64 openssl-4.0-libssl 4.0.4-r2
 x86_64 openssl-provider-legacy-allowed 4.1.1-r0
 x86_64 pkgconf 3.0.11-r1
 x86_64 posix-cc-wrappers 2-r11
@@ -101,7 +101,8 @@ x86_64 sed 4.10-r6
 x86_64 sqlite-libs 3.55.0-r0
 x86_64 tzdata 2026f-r1
 x86_64 wolfi-baselayout 20230201-r31
-x86_64 zlib 1.4-r0
+x86_64 wolfi-openssl-cbom 1-r0
+x86_64 zlib 1.4-r1
 aarch64 actions-runner 2.338.0-r1
 aarch64 bash 5.3-r15
 aarch64 bash-binsh 5.3-r15
@@ -160,7 +161,7 @@ aarch64 libicu79 79.1-r3
 aarch64 libidn2 2.3.8-r13
 aarch64 libjq1 1.8.2-r5
 aarch64 libksba 1.9.2-r0
-aarch64 libldap-2.7 2.7.2-r1
+aarch64 libldap-2.7 2.7.2-r2
 aarch64 libnghttp2-14 1.71.0-r2
 aarch64 libpcre2-8-0 10.49-r4
 aarch64 libpkgconf8 3.0.11-r1
@@ -192,8 +193,8 @@ aarch64 openssf-compiler-options 20250904-r12
 aarch64 openssh-client 10.6_p2-r0
 aarch64 openssl-3.6-libcrypto 3.6.5-r7
 aarch64 openssl-3.6-libssl 3.6.5-r7
-aarch64 openssl-4.0-libcrypto 4.0.4-r1
-aarch64 openssl-4.0-libssl 4.0.4-r1
+aarch64 openssl-4.0-libcrypto 4.0.4-r2
+aarch64 openssl-4.0-libssl 4.0.4-r2
 aarch64 openssl-provider-legacy-allowed 4.1.1-r0
 aarch64 pkgconf 3.0.11-r1
 aarch64 posix-cc-wrappers 2-r11
@@ -204,4 +205,5 @@ aarch64 sed 4.10-r6
 aarch64 sqlite-libs 3.55.0-r0
 aarch64 tzdata 2026f-r1
 aarch64 wolfi-baselayout 20230201-r31
-aarch64 zlib 1.4-r0
+aarch64 wolfi-openssl-cbom 1-r0
+aarch64 zlib 1.4-r1
