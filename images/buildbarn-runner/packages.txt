@@ -161,8 +161,8 @@ x86_64 mount 2.42.4-r4
 x86_64 mpc 1.4.1-r4
 x86_64 mpdecimal 4.0.1-r7
 x86_64 mpfr 4.2.2-r6
-x86_64 ncurses 6.6.20261205-r0
-x86_64 ncurses-terminfo-base 6.6.20261205-r0
+x86_64 ncurses 6.6.20261212-r0
+x86_64 ncurses-terminfo-base 6.6.20261212-r0
 x86_64 nghttp3 1.19.0-r1
 x86_64 ngtcp2 1.26.0-r1
 x86_64 nono 0.81.0-r0
@@ -182,7 +182,7 @@ x86_64 posix-cc-wrappers 2-r11
 x86_64 py3-pip-wheel 26.3.1-r0
 x86_64 python-3.13 3.13.18_git20261208-r0
 x86_64 python-3.13-base 3.13.18_git20261208-r0
-x86_64 rav1e 0.8.1-r14
+x86_64 rav1e 0.8.1-r15
 x86_64 readline 8.3-r4
 x86_64 setarch 2.42.4-r4
 x86_64 shared-mime-info 2.5.1-r7
@@ -369,8 +369,8 @@ aarch64 mount 2.42.4-r4
 aarch64 mpc 1.4.1-r4
 aarch64 mpdecimal 4.0.1-r7
 aarch64 mpfr 4.2.2-r6
-aarch64 ncurses 6.6.20261205-r0
-aarch64 ncurses-terminfo-base 6.6.20261205-r0
+aarch64 ncurses 6.6.20261212-r0
+aarch64 ncurses-terminfo-base 6.6.20261212-r0
 aarch64 nghttp3 1.19.0-r1
 aarch64 ngtcp2 1.26.0-r1
 aarch64 nono 0.81.0-r0
@@ -390,7 +390,7 @@ aarch64 posix-cc-wrappers 2-r11
 aarch64 py3-pip-wheel 26.3.1-r0
 aarch64 python-3.13 3.13.18_git20261208-r0
 aarch64 python-3.13-base 3.13.18_git20261208-r0
-aarch64 rav1e 0.8.1-r14
+aarch64 rav1e 0.8.1-r15
 aarch64 readline 8.3-r4
 aarch64 setarch 2.42.4-r4
 aarch64 shared-mime-info 2.5.1-r7
