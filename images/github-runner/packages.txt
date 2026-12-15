@@ -33,7 +33,7 @@ x86_64 isl 0.28-r7
 x86_64 jq 1.8.2-r5
 x86_64 keyutils-libs 1.6.3-r42
 x86_64 krb5-conf 1.0-r11
-x86_64 krb5-libs 1.22.3-r0
+x86_64 krb5-libs 1.22.4-r0
 x86_64 ld-linux-2.44 2.44-r35
 x86_64 libacl1 2.4.0-r6
 x86_64 libassuan 3.0.2-r13
@@ -59,12 +59,12 @@ x86_64 libjq1 1.8.2-r5
 x86_64 libksba 1.9.2-r0
 x86_64 libldap-2.7 2.7.2-r2
 x86_64 libnghttp2-14 1.71.0-r2
-x86_64 libpcre2-8-0 10.49-r4
+x86_64 libpcre2-8-0 10.50-r0
 x86_64 libpkgconf8 3.0.11-r1
 x86_64 libpsl 0.23.3-r5
 x86_64 libquadmath 16.2.0-r5
 x86_64 libselinux 3.12.1-r0
-x86_64 libsepol 3.12-r1
+x86_64 libsepol 3.12.1-r0
 x86_64 libstdc++ 16.2.0-r5
 x86_64 libstdc++-dev 16.2.0-r5
 x86_64 libunistring 1.5-r1
@@ -137,7 +137,7 @@ aarch64 isl 0.28-r7
 aarch64 jq 1.8.2-r5
 aarch64 keyutils-libs 1.6.3-r42
 aarch64 krb5-conf 1.0-r11
-aarch64 krb5-libs 1.22.3-r0
+aarch64 krb5-libs 1.22.4-r0
 aarch64 ld-linux-2.44 2.44-r35
 aarch64 libacl1 2.4.0-r6
 aarch64 libassuan 3.0.2-r13
@@ -163,12 +163,12 @@ aarch64 libjq1 1.8.2-r5
 aarch64 libksba 1.9.2-r0
 aarch64 libldap-2.7 2.7.2-r2
 aarch64 libnghttp2-14 1.71.0-r2
-aarch64 libpcre2-8-0 10.49-r4
+aarch64 libpcre2-8-0 10.50-r0
 aarch64 libpkgconf8 3.0.11-r1
 aarch64 libpsl 0.23.3-r5
 aarch64 libquadmath 16.2.0-r5
 aarch64 libselinux 3.12.1-r0
-aarch64 libsepol 3.12-r1
+aarch64 libsepol 3.12.1-r0
 aarch64 libstdc++ 16.2.0-r5
 aarch64 libstdc++-dev 16.2.0-r5
 aarch64 libunistring 1.5-r1
