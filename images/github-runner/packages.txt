@@ -1,4 +1,8 @@
 # What images/github-runner/apko.yaml resolves to: arch, package, version. Written by refresh.yml.
+x86_64 PQC-MLDSA 1-r0
+x86_64 PQC-MLKEM 1-r0
+x86_64 PQC-RFC-10024 1-r0
+x86_64 PQC-SLHDSA 1-r0
 x86_64 actions-runner 2.338.0-r1
 x86_64 bash 5.3-r15
 x86_64 bash-binsh 5.3-r15
@@ -87,10 +91,10 @@ x86_64 npth-libs 1.8-r17
 x86_64 oniguruma 6.9.10-r8
 x86_64 openssf-compiler-options 20250904-r12
 x86_64 openssh-client 10.6_p2-r0
-x86_64 openssl-3.6-libcrypto 3.6.5-r8
-x86_64 openssl-3.6-libssl 3.6.5-r8
-x86_64 openssl-4.0-libcrypto 4.0.4-r4
-x86_64 openssl-4.0-libssl 4.0.4-r4
+x86_64 openssl-3.6-libcrypto 3.6.5-r9
+x86_64 openssl-3.6-libssl 3.6.5-r9
+x86_64 openssl-4.0-libcrypto 4.0.4-r5
+x86_64 openssl-4.0-libssl 4.0.4-r5
 x86_64 openssl-provider-legacy-allowed 4.1.1-r1
 x86_64 pkgconf 3.0.11-r1
 x86_64 posix-cc-wrappers 2-r11
@@ -103,6 +107,10 @@ x86_64 tzdata 2026f-r1
 x86_64 wolfi-baselayout 20230201-r31
 x86_64 wolfi-openssl-cbom 1-r0
 x86_64 zlib 1.4-r1
+aarch64 PQC-MLDSA 1-r0
+aarch64 PQC-MLKEM 1-r0
+aarch64 PQC-RFC-10024 1-r0
+aarch64 PQC-SLHDSA 1-r0
 aarch64 actions-runner 2.338.0-r1
 aarch64 bash 5.3-r15
 aarch64 bash-binsh 5.3-r15
@@ -191,10 +199,10 @@ aarch64 npth-libs 1.8-r17
 aarch64 oniguruma 6.9.10-r8
 aarch64 openssf-compiler-options 20250904-r12
 aarch64 openssh-client 10.6_p2-r0
-aarch64 openssl-3.6-libcrypto 3.6.5-r8
-aarch64 openssl-3.6-libssl 3.6.5-r8
-aarch64 openssl-4.0-libcrypto 4.0.4-r4
-aarch64 openssl-4.0-libssl 4.0.4-r4
+aarch64 openssl-3.6-libcrypto 3.6.5-r9
+aarch64 openssl-3.6-libssl 3.6.5-r9
+aarch64 openssl-4.0-libcrypto 4.0.4-r5
+aarch64 openssl-4.0-libssl 4.0.4-r5
 aarch64 openssl-provider-legacy-allowed 4.1.1-r1
 aarch64 pkgconf 3.0.11-r1
 aarch64 posix-cc-wrappers 2-r11

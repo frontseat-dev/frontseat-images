@@ -1,4 +1,8 @@
 # What images/buildbarn-runner/apko.yaml resolves to: arch, package, version. Written by refresh.yml.
+x86_64 PQC-MLDSA 1-r0
+x86_64 PQC-MLKEM 1-r0
+x86_64 PQC-RFC-10024 1-r0
+x86_64 PQC-SLHDSA 1-r0
 x86_64 Xvfb 21.1.26-r2
 x86_64 alsa-lib 1.2.16.1-r6
 x86_64 aom-libs 3.15.3-r1
@@ -100,7 +104,7 @@ x86_64 libpkgconf8 3.0.11-r1
 x86_64 libpng16-16 1.6.59-r3
 x86_64 libpsl 0.23.3-r5
 x86_64 libquadmath 16.2.0-r5
-x86_64 librsvg 2.63.4-r6
+x86_64 librsvg 2.63.5-r0
 x86_64 libsdl2 2.32.10-r6
 x86_64 libseccomp 2.6.2-r0
 x86_64 libselinux 3.12.1-r0
@@ -170,10 +174,10 @@ x86_64 nsenter 2.42.4-r4
 x86_64 openh264 2.7.0-r1
 x86_64 openjpeg 2.5.4-r5
 x86_64 openssf-compiler-options 20250904-r12
-x86_64 openssl-3.6-libcrypto 3.6.5-r8
-x86_64 openssl-3.6-libssl 3.6.5-r8
-x86_64 openssl-4.0-libcrypto 4.0.4-r4
-x86_64 openssl-4.0-libssl 4.0.4-r4
+x86_64 openssl-3.6-libcrypto 3.6.5-r9
+x86_64 openssl-3.6-libssl 3.6.5-r9
+x86_64 openssl-4.0-libcrypto 4.0.4-r5
+x86_64 openssl-4.0-libssl 4.0.4-r5
 x86_64 openssl-provider-legacy-allowed 4.1.1-r1
 x86_64 pango 1.58.3-r0
 x86_64 pixman 0.46.4-r11
@@ -182,7 +186,7 @@ x86_64 posix-cc-wrappers 2-r11
 x86_64 py3-pip-wheel 26.3.1-r0
 x86_64 python-3.13 3.13.18_git20261215-r0
 x86_64 python-3.13-base 3.13.18_git20261215-r0
-x86_64 rav1e 0.8.1-r15
+x86_64 rav1e 0.8.1-r16
 x86_64 readline 8.3-r4
 x86_64 setarch 2.42.4-r4
 x86_64 shared-mime-info 2.5.1-r7
@@ -208,6 +212,10 @@ x86_64 xvfb-run 21.1.26-r2
 x86_64 xz 5.8.5-r0
 x86_64 zlib 1.4-r1
 x86_64 zstd 1.6.0-r0
+aarch64 PQC-MLDSA 1-r0
+aarch64 PQC-MLKEM 1-r0
+aarch64 PQC-RFC-10024 1-r0
+aarch64 PQC-SLHDSA 1-r0
 aarch64 Xvfb 21.1.26-r2
 aarch64 alsa-lib 1.2.16.1-r6
 aarch64 aom-libs 3.15.3-r1
@@ -308,7 +316,7 @@ aarch64 libpkgconf8 3.0.11-r1
 aarch64 libpng16-16 1.6.59-r3
 aarch64 libpsl 0.23.3-r5
 aarch64 libquadmath 16.2.0-r5
-aarch64 librsvg 2.63.4-r6
+aarch64 librsvg 2.63.5-r0
 aarch64 libsdl2 2.32.10-r6
 aarch64 libseccomp 2.6.2-r0
 aarch64 libselinux 3.12.1-r0
@@ -378,10 +386,10 @@ aarch64 nsenter 2.42.4-r4
 aarch64 openh264 2.7.0-r1
 aarch64 openjpeg 2.5.4-r5
 aarch64 openssf-compiler-options 20250904-r12
-aarch64 openssl-3.6-libcrypto 3.6.5-r8
-aarch64 openssl-3.6-libssl 3.6.5-r8
-aarch64 openssl-4.0-libcrypto 4.0.4-r4
-aarch64 openssl-4.0-libssl 4.0.4-r4
+aarch64 openssl-3.6-libcrypto 3.6.5-r9
+aarch64 openssl-3.6-libssl 3.6.5-r9
+aarch64 openssl-4.0-libcrypto 4.0.4-r5
+aarch64 openssl-4.0-libssl 4.0.4-r5
 aarch64 openssl-provider-legacy-allowed 4.1.1-r1
 aarch64 pango 1.58.3-r0
 aarch64 pixman 0.46.4-r11
@@ -390,7 +398,7 @@ aarch64 posix-cc-wrappers 2-r11
 aarch64 py3-pip-wheel 26.3.1-r0
 aarch64 python-3.13 3.13.18_git20261215-r0
 aarch64 python-3.13-base 3.13.18_git20261215-r0
-aarch64 rav1e 0.8.1-r15
+aarch64 rav1e 0.8.1-r16
 aarch64 readline 8.3-r4
 aarch64 setarch 2.42.4-r4
 aarch64 shared-mime-info 2.5.1-r7

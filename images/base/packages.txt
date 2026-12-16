@@ -1,4 +1,8 @@
 # What images/base/apko.yaml resolves to: arch, package, version. Written by refresh.yml.
+x86_64 PQC-MLDSA 1-r0
+x86_64 PQC-MLKEM 1-r0
+x86_64 PQC-RFC-10024 1-r0
+x86_64 PQC-SLHDSA 1-r0
 x86_64 ca-certificates-bundle 20261118-r0
 x86_64 cyrus-sasl-heimdal-libs 2.1.28-r59
 x86_64 gdbm 1.26-r10
@@ -32,8 +36,8 @@ x86_64 ncurses 6.6.20261212-r0
 x86_64 ncurses-terminfo-base 6.6.20261212-r0
 x86_64 nghttp3 1.19.0-r1
 x86_64 ngtcp2 1.26.0-r1
-x86_64 openssl-4.0-libcrypto 4.0.4-r4
-x86_64 openssl-4.0-libssl 4.0.4-r4
+x86_64 openssl-4.0-libcrypto 4.0.4-r5
+x86_64 openssl-4.0-libssl 4.0.4-r5
 x86_64 openssl-provider-legacy-allowed 4.1.1-r1
 x86_64 readline 8.3-r4
 x86_64 sqlite-libs 3.55.0-r0
@@ -41,6 +45,10 @@ x86_64 tzdata 2026f-r1
 x86_64 wolfi-baselayout 20230201-r31
 x86_64 wolfi-openssl-cbom 1-r0
 x86_64 zlib 1.4-r1
+aarch64 PQC-MLDSA 1-r0
+aarch64 PQC-MLKEM 1-r0
+aarch64 PQC-RFC-10024 1-r0
+aarch64 PQC-SLHDSA 1-r0
 aarch64 ca-certificates-bundle 20261118-r0
 aarch64 cyrus-sasl-heimdal-libs 2.1.28-r59
 aarch64 gdbm 1.26-r10
@@ -74,8 +82,8 @@ aarch64 ncurses 6.6.20261212-r0
 aarch64 ncurses-terminfo-base 6.6.20261212-r0
 aarch64 nghttp3 1.19.0-r1
 aarch64 ngtcp2 1.26.0-r1
-aarch64 openssl-4.0-libcrypto 4.0.4-r4
-aarch64 openssl-4.0-libssl 4.0.4-r4
+aarch64 openssl-4.0-libcrypto 4.0.4-r5
+aarch64 openssl-4.0-libssl 4.0.4-r5
 aarch64 openssl-provider-legacy-allowed 4.1.1-r1
 aarch64 readline 8.3-r4
 aarch64 sqlite-libs 3.55.0-r0
