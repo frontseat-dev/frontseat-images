@@ -3,7 +3,7 @@ x86_64 PQC-MLDSA 1-r0
 x86_64 PQC-MLKEM 1-r0
 x86_64 PQC-RFC-10024 1-r0
 x86_64 PQC-SLHDSA 1-r0
-x86_64 Xvfb 21.1.26-r2
+x86_64 Xvfb 26.1.0-r0
 x86_64 alsa-lib 1.2.16.1-r6
 x86_64 aom-libs 3.15.3-r1
 x86_64 at-spi2-core 2.62.2-r1
@@ -167,8 +167,8 @@ x86_64 mpdecimal 4.0.1-r7
 x86_64 mpfr 4.2.2-r6
 x86_64 ncurses 6.6.20261219-r0
 x86_64 ncurses-terminfo-base 6.6.20261219-r0
-x86_64 nghttp3 1.19.0-r1
-x86_64 ngtcp2 1.26.0-r1
+x86_64 nghttp3 1.20.0-r0
+x86_64 ngtcp2 1.27.0-r0
 x86_64 nono 0.81.0-r0
 x86_64 nsenter 2.42.4-r4
 x86_64 openh264 2.7.0-r1
@@ -208,7 +208,7 @@ x86_64 xauth 1.1.5-r6
 x86_64 xdpyinfo 1.4.0-r9
 x86_64 xkbcomp 1.5.0-r5
 x86_64 xkeyboard-config 2.49-r1
-x86_64 xvfb-run 21.1.26-r2
+x86_64 xvfb-run 26.1.0-r0
 x86_64 xz 5.8.5-r0
 x86_64 zlib 1.4-r1
 x86_64 zstd 1.6.0-r0
@@ -216,7 +216,7 @@ aarch64 PQC-MLDSA 1-r0
 aarch64 PQC-MLKEM 1-r0
 aarch64 PQC-RFC-10024 1-r0
 aarch64 PQC-SLHDSA 1-r0
-aarch64 Xvfb 21.1.26-r2
+aarch64 Xvfb 26.1.0-r0
 aarch64 alsa-lib 1.2.16.1-r6
 aarch64 aom-libs 3.15.3-r1
 aarch64 at-spi2-core 2.62.2-r1
@@ -379,8 +379,8 @@ aarch64 mpdecimal 4.0.1-r7
 aarch64 mpfr 4.2.2-r6
 aarch64 ncurses 6.6.20261219-r0
 aarch64 ncurses-terminfo-base 6.6.20261219-r0
-aarch64 nghttp3 1.19.0-r1
-aarch64 ngtcp2 1.26.0-r1
+aarch64 nghttp3 1.20.0-r0
+aarch64 ngtcp2 1.27.0-r0
 aarch64 nono 0.81.0-r0
 aarch64 nsenter 2.42.4-r4
 aarch64 openh264 2.7.0-r1
@@ -420,7 +420,7 @@ aarch64 xauth 1.1.5-r6
 aarch64 xdpyinfo 1.4.0-r9
 aarch64 xkbcomp 1.5.0-r5
 aarch64 xkeyboard-config 2.49-r1
-aarch64 xvfb-run 21.1.26-r2
+aarch64 xvfb-run 26.1.0-r0
 aarch64 xz 5.8.5-r0
 aarch64 zlib 1.4-r1
 aarch64 zstd 1.6.0-r0
