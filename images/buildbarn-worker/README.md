@@ -3,7 +3,8 @@
 Buildbarn's worker, `bb_worker`, built from Buildbarn's source at the
 commit its scheduler's release is of (582d07f), with Frontseat's patches
 applied (`packages/buildbarn-worker`): it can record what each action
-touched of its input root and index it by a weak key (`observe=v1`), and
+touched of its input root and index it by a weak key (`observe=v1`),
+naming each action's record beside it in the index, and
 run every action of a build directory in one directory of a fixed name,
 so that an action runs at the same path on every worker, keep in the
 kernel's page cache what it read of a file the CAS backs, which cannot
