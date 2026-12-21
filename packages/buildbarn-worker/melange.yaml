@@ -2,7 +2,7 @@
 # scheduler is of, with Frontseat's patches (*.patch beside this file,
 # Apache-2.0 as Buildbarn is) applied in order: a worker that records what
 # an action touched of its input root (observe=v1), indexes it by a weak
-# key, can run every action of a build directory in one directory of a
+# key, naming each action's record in the index, can run every action of a build directory in one directory of a
 # fixed name, and, on a build directory configured so (changes=v1), lets
 # an action write the files of its input root and keeps what it changed
 # of it beside its result. The patches are frontseat-dev/frontseat's
@@ -12,7 +12,7 @@
 package:
   name: buildbarn-worker
   version: 0.0.0_git20261008
-  epoch: 2
+  epoch: 3
   description: Buildbarn's bb_worker, with input root access recording, a fixed action directory, FUSE keeping what it read and writable input roots whose changes are kept
   copyright:
     - license: Apache-2.0
