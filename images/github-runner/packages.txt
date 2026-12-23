@@ -93,8 +93,8 @@ x86_64 openssf-compiler-options 20250904-r12
 x86_64 openssh-client 10.6_p2-r0
 x86_64 openssl-3.6-libcrypto 3.6.5-r10
 x86_64 openssl-3.6-libssl 3.6.5-r10
-x86_64 openssl-4.0-libcrypto 4.0.4-r6
-x86_64 openssl-4.0-libssl 4.0.4-r6
+x86_64 openssl-4.0-libcrypto 4.0.5_git20261222-r0
+x86_64 openssl-4.0-libssl 4.0.5_git20261222-r0
 x86_64 openssl-provider-legacy-allowed 4.1.1-r1
 x86_64 pkgconf 3.0.11-r1
 x86_64 posix-cc-wrappers 2-r11
@@ -201,8 +201,8 @@ aarch64 openssf-compiler-options 20250904-r12
 aarch64 openssh-client 10.6_p2-r0
 aarch64 openssl-3.6-libcrypto 3.6.5-r10
 aarch64 openssl-3.6-libssl 3.6.5-r10
-aarch64 openssl-4.0-libcrypto 4.0.4-r6
-aarch64 openssl-4.0-libssl 4.0.4-r6
+aarch64 openssl-4.0-libcrypto 4.0.5_git20261222-r0
+aarch64 openssl-4.0-libssl 4.0.5_git20261222-r0
 aarch64 openssl-provider-legacy-allowed 4.1.1-r1
 aarch64 pkgconf 3.0.11-r1
 aarch64 posix-cc-wrappers 2-r11
