@@ -17,7 +17,7 @@ x86_64 findutils 4.11.0-r6
 x86_64 gawk 5.4.2-r1
 x86_64 gcc 16.2.0-r5
 x86_64 gdbm 1.26-r10
-x86_64 git 2.98.0-r0
+x86_64 git 2.98.0-r1
 x86_64 glibc-2.44 2.44-r39
 x86_64 glibc-2.44-dev 2.44-r39
 x86_64 glibc-2.44-iconv-common 2.44-r39
@@ -125,7 +125,7 @@ aarch64 findutils 4.11.0-r6
 aarch64 gawk 5.4.2-r1
 aarch64 gcc 16.2.0-r5
 aarch64 gdbm 1.26-r10
-aarch64 git 2.98.0-r0
+aarch64 git 2.98.0-r1
 aarch64 glibc-2.44 2.44-r39
 aarch64 glibc-2.44-dev 2.44-r39
 aarch64 glibc-2.44-iconv-common 2.44-r39
