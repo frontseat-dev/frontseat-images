@@ -165,10 +165,10 @@ x86_64 mount 2.42.4-r4
 x86_64 mpc 1.4.1-r4
 x86_64 mpdecimal 4.0.1-r7
 x86_64 mpfr 4.2.2-r6
-x86_64 ncurses 6.6.20261219-r0
-x86_64 ncurses-terminfo-base 6.6.20261219-r0
+x86_64 ncurses 6.6.20261226-r0
+x86_64 ncurses-terminfo-base 6.6.20261226-r0
 x86_64 nghttp3 1.20.0-r0
-x86_64 ngtcp2 1.27.0-r0
+x86_64 ngtcp2 1.27.1-r0
 x86_64 nono 0.81.0-r0
 x86_64 nsenter 2.42.4-r4
 x86_64 openh264 2.7.0-r1
@@ -377,10 +377,10 @@ aarch64 mount 2.42.4-r4
 aarch64 mpc 1.4.1-r4
 aarch64 mpdecimal 4.0.1-r7
 aarch64 mpfr 4.2.2-r6
-aarch64 ncurses 6.6.20261219-r0
-aarch64 ncurses-terminfo-base 6.6.20261219-r0
+aarch64 ncurses 6.6.20261226-r0
+aarch64 ncurses-terminfo-base 6.6.20261226-r0
 aarch64 nghttp3 1.20.0-r0
-aarch64 ngtcp2 1.27.0-r0
+aarch64 ngtcp2 1.27.1-r0
 aarch64 nono 0.81.0-r0
 aarch64 nsenter 2.42.4-r4
 aarch64 openh264 2.7.0-r1
