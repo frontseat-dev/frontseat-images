@@ -58,7 +58,7 @@ commandTests:
   - name: the runner, at the pinned version
     command: /usr/share/actions-runner/bin/Runner.Listener
     args: [--version]
-    expectedOutput: ['^2\.338\.0']
+    expectedOutput: ['^2\.339\.1']
   - name: ldd, which setup actions read the C library from
     command: ldd
     args: [--version]
