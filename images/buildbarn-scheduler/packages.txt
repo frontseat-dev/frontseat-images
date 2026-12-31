@@ -1,0 +1,7 @@
+# What images/buildbarn-scheduler/apko.yaml resolves to: arch, package, version. Written by refresh.yml.
+x86_64 buildbarn-scheduler 0.0.0_git20261231-r0
+x86_64 ca-certificates-bundle 20261118-r0
+x86_64 wolfi-baselayout 20230201-r31
+aarch64 buildbarn-scheduler 0.0.0_git20261231-r0
+aarch64 ca-certificates-bundle 20261118-r0
+aarch64 wolfi-baselayout 20230201-r31

@@ -1,19 +1,10 @@
-# Buildbarn's bb_worker, from its source at the commit the grid's
-# scheduler is of, with Frontseat's patches (*.patch beside this file,
-# Apache-2.0 as Buildbarn is) applied in order: a worker that records what
-# an action touched of its input root (observe=v1), indexes it by a weak
-# key, naming each action's record in the index, can run every action of a build directory in one directory of a
-# fixed name, and, on a build directory configured so (changes=v1), lets
-# an action write the files of its input root and keeps what it changed
-# of it beside its result. The patches are frontseat-dev/frontseat's
-# (stack/image/buildbarn), made there by `git format-patch --zero-commit
-# 582d07f..` of the branch they were written on, and copied here
-# unchanged: the series is the one its local stack builds.
+# Build the pair from the same commit as Frontseat's go.work. Updating
+# either binary updates both, including the scheduler's capacity protocol.
 package:
   name: buildbarn-worker
-  version: 0.0.0_git20261008
-  epoch: 3
-  description: Buildbarn's bb_worker, with input root access recording, a fixed action directory, FUSE keeping what it read and writable input roots whose changes are kept
+  version: 0.0.0_git20261231
+  epoch: 0
+  description: Frontseat's Buildbarn worker with input access recording and writable roots
   copyright:
     - license: Apache-2.0
 
@@ -28,38 +19,33 @@ environment:
       - ca-certificates-bundle
       - git
       - go-1.27
-      - patch
 
 pipeline:
   - uses: git-checkout
     with:
-      repository: https://github.com/buildbarn/bb-remote-execution
-      branch: main
+      repository: https://github.com/frontseat-dev/bb-remote-execution
+      branch: frontseat/worker-resources
       depth: -1
-      expected-commit: 582d07ff2acc2faa91b3e875e62bf610b13d37b5
-  - uses: patch
-    with:
-      patches: >-
-        0001-Add-an-option-to-disable-READDIRPLUS-on-FUSE-mounts.patch
-        0002-Record-which-parts-of-an-input-root-an-action-observ.patch
-        0003-Let-bb_worker-attach-input-root-access-records-to-ac.patch
-        0004-Index-recorded-actions-by-a-weak-key-in-the-Action-C.patch
-        0005-Let-build-directories-run-every-action-in-a-director.patch
-        0006-Let-FUSE-keep-what-it-read-of-a-file-whose-contents-.patch
-        0007-Return-a-file-s-size-to-the-quota-when-the-pool-cann.patch
-        0008-Add-a-CASFileFactory-whose-files-an-action-can-write.patch
-        0009-Compute-the-changes-an-action-made-to-its-input-root.patch
-        0010-Let-bb_worker-give-actions-writable-input-roots-and-.patch
-  # Static, so that it runs wherever it is mounted: the grid's charts
-  # mount this image into the runner's and run /app/bb_worker there.
+      expected-commit: 704323ef61b818ba198b7d1be2b7a205b62ea575
   - runs: |
       CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-mod=readonly \
-        go build -trimpath -ldflags=-buildid= -o bb_worker ./cmd/bb_worker
-      install -Dm755 bb_worker "${{targets.destdir}}/app/bb_worker"
+        go build -trimpath -ldflags=-buildid= -o bin/ ./cmd/bb_worker ./cmd/bb_scheduler
+      install -Dm755 bin/bb_worker "${{targets.destdir}}/app/bb_worker"
       install -Dm644 LICENSE "${{targets.destdir}}/usr/share/licenses/buildbarn-worker/LICENSE"
+
+subpackages:
+  - name: buildbarn-scheduler
+    description: Frontseat's Buildbarn scheduler with host resource accounting
+    pipeline:
+      - runs: |
+          install -Dm755 bin/bb_scheduler "${{targets.subpkgdir}}/app/bb_scheduler"
+          install -Dm644 LICENSE "${{targets.subpkgdir}}/usr/share/licenses/buildbarn-scheduler/LICENSE"
+    test:
+      pipeline:
+        - runs: |
+            /app/bb_scheduler 2>&1 | grep -q 'Usage: bb_scheduler bb_scheduler.jsonnet'
 
 test:
   pipeline:
-    # With no configuration it says how it is run, and fails.
     - runs: |
         /app/bb_worker 2>&1 | grep -q 'Usage: bb_worker bb_worker.jsonnet'

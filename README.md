@@ -15,7 +15,8 @@
 - **`base`**: the foundation every Frontseat image builds on.
 - **`node`**: `base` with Node.js, for Frontseat's web services.
 - **`buildbarn-runner`**: `base` with the tools build actions run with.
-- **`buildbarn-worker`**: Buildbarn's worker, with Frontseat's patches: it records what an action touched and runs it at one path on every worker.
+- **`buildbarn-worker`** records what an action touched and runs it at one path on every worker.
+- **`buildbarn-scheduler`** accounts for CPU and memory across worker slots on the same host.
 - **`openshell-sandbox`**: OpenShell's sandbox, with Frontseat's patches: an IPv4-mapped loopback connect is local, and a workload may signal a process group of its own.
 - **`github-runner`**: `base` with the GitHub Actions runner.
 
