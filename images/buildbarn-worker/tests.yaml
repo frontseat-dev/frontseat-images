@@ -8,6 +8,10 @@ fileExistenceTests:
     shouldExist: true
     permissions: -rwxr-xr-x
 
+  - name: scheduler stays in its own image
+    path: /app/bb_scheduler
+    shouldExist: false
+
 commandTests:
   - name: it says how it is run
     command: /app/bb_worker

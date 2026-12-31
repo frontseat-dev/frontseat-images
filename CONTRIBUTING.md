@@ -9,7 +9,8 @@ and linux/arm64, published to `ghcr.io/frontseat-dev`, signed with cosign.
 | [`base`](images/base) | What every Frontseat service runs on: Wolfi's base layout, CA bundle, timezones, git, a non-root user |
 | [`node`](images/node) | `base` plus Node.js 22: what Frontseat's Node services (the portal) run on |
 | [`buildbarn-runner`](images/buildbarn-runner) | `base` plus the tools Buildbarn's build actions run with |
-| [`buildbarn-worker`](images/buildbarn-worker) | Buildbarn's `bb_worker`, with Frontseat's patches, alone |
+| [`buildbarn-worker`](images/buildbarn-worker) | `bb_worker` with Frontseat's input recorder |
+| [`buildbarn-scheduler`](images/buildbarn-scheduler) | `bb_scheduler` with host resource accounting |
 | [`openshell-sandbox`](images/openshell-sandbox) | OpenShell's static `openshell-sandbox`, with Frontseat's patches, alone |
 | [`github-runner`](images/github-runner) | `base` plus the GitHub Actions runner and mise: one job, from a just-in-time configuration |
 
@@ -23,7 +24,7 @@ Wolfi does not have everything yet. What it lacks is built here with
 | [`nono`](packages/nono) | what confines each build action; Wolfi does not package it |
 | [`actions-runner`](packages/actions-runner) | the GitHub Actions runner, which Wolfi does not package |
 | [`openshell-sandbox`](packages/openshell-sandbox) | OpenShell's `openshell-sandbox` from its source with Frontseat's patches, which no release of OpenShell holds |
-| [`buildbarn-worker`](packages/buildbarn-worker) | Buildbarn's `bb_worker` from its source with Frontseat's patches, which no release of Buildbarn holds |
+| [`buildbarn-worker`](packages/buildbarn-worker) | Builds `bb_worker` and the `buildbarn-scheduler` subpackage from the shared Frontseat fork pinned in Frontseat's `go.work` |
 
 ## Layout
 

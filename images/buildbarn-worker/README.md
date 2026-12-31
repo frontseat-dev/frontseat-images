@@ -1,19 +1,17 @@
 # buildbarn-worker
 
-Buildbarn's worker, `bb_worker`, built from Buildbarn's source at the
-commit its scheduler's release is of (582d07f), with Frontseat's patches
-applied (`packages/buildbarn-worker`): it can record what each action
-touched of its input root and index it by a weak key (`observe=v1`),
-naming each action's record beside it in the index, and
-run every action of a build directory in one directory of a fixed name,
-so that an action runs at the same path on every worker, keep in the
-kernel's page cache what it read of a file the CAS backs, which cannot
-change, when the file is opened again, and, on a build directory
-configured with `inputRootChanges` (`changes=v1`), let an action write
-the files of its input root, each its own copy once written, and keep
-what it changed of it (every path written, linked or removed) beside its
-result. Nothing else:
-`/app/bb_worker`, where Buildbarn's own `bb-worker` image has it, so the
-grid's charts take either.
+The grid runs `/app/bb_worker` as the entrypoint on native workers and
+mounts it into the runner on workers using FUSE. The recorder indexes
+successful actions by weak key and records the inputs they used
+(`observe=v2`). On Linux, metadata-only lookups can be distinguished
+from reads of immutable files. The worker supports fixed action
+directories, FUSE page caching and private copies of writable inputs
+whose changes it reports with `changes=v1`.
+
+[The package](../../packages/buildbarn-worker/melange.yaml) builds this
+image's program and [the scheduler](../buildbarn-scheduler) from the
+same commit of Frontseat's Buildbarn fork. Keep that commit in sync
+with Frontseat's `go.work`. Deploy the pair together and use matching
+recorder settings in the scheduler queues and clients.
 
 `ghcr.io/frontseat-dev/buildbarn-worker`

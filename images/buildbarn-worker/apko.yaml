@@ -1,10 +1,6 @@
-# Buildbarn's worker, bb_worker, with Frontseat's patches
-# (packages/buildbarn-worker): a worker that records what an action
-# touched of its input root and runs every action of a build directory at
-# one path. It is the only program here, at /app/bb_worker, where
-# Buildbarn's own image has it: a worker with a FUSE build directory
-# mounts this image into buildbarn-runner and runs it from there; one with
-# a native build directory runs it as the image's entrypoint.
+# The worker and scheduler come from the same source in
+# packages/buildbarn-worker. The grid mounts this image into the runner
+# for FUSE and uses the entrypoint directly for native directories.
 contents:
   repositories:
     - https://packages.wolfi.dev/os
