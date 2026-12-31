@@ -13,8 +13,8 @@
 # and its musl target come from rustup, as Wolfi's spin takes its targets.
 package:
   name: openshell-sandbox
-  version: 0.1.10
-  epoch: 1
+  version: 0.1.15
+  epoch: 0
   description: OpenShell's sandbox, static, with Frontseat's loopback and group-signal fixes
   copyright:
     - license: Apache-2.0
@@ -46,7 +46,7 @@ pipeline:
       repository: https://github.com/NVIDIA/OpenShell
       tag: v${{package.version}}
       depth: -1
-      expected-commit: 152c59d3178039e3fbb4a5595f9fff7216a6be92
+      expected-commit: 8805a42d91ce1eb1f11c4a5ec88f86d38c96e0bf
   - uses: patch
     with:
       patches: >-

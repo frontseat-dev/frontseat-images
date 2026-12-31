@@ -22,8 +22,8 @@ joins it between the broker's check and delivery. A child without a
 broker keeps the blanket refusal. rt_sigqueueinfo, which never names a
 group, keeps it too.
 ---
- .../src/linux/child_seccomp.rs                | 129 ++++++++-
- .../src/linux/process_signal.rs               | 263 +++++++++++++++++-
+ .../openshell-sandbox/src/linux/child_seccomp.rs   | 129 +++++++++-
+ .../openshell-sandbox/src/linux/process_signal.rs  | 263 ++++++++++++++++++++-
  2 files changed, 377 insertions(+), 15 deletions(-)
 
 diff --git a/crates/openshell-sandbox/src/linux/child_seccomp.rs b/crates/openshell-sandbox/src/linux/child_seccomp.rs
@@ -219,7 +219,7 @@ index 1d374441..8dbd799b 100644
              unsafe { libc::_exit(0) };
          }
 diff --git a/crates/openshell-sandbox/src/linux/process_signal.rs b/crates/openshell-sandbox/src/linux/process_signal.rs
-index c77a7975..9efcfaf6 100644
+index 35ce57de..22d3fc67 100644
 --- a/crates/openshell-sandbox/src/linux/process_signal.rs
 +++ b/crates/openshell-sandbox/src/linux/process_signal.rs
 @@ -18,6 +18,16 @@
@@ -239,7 +239,7 @@ index c77a7975..9efcfaf6 100644
  
  #![allow(unsafe_code)]
  
-@@ -33,9 +43,11 @@ use crate::linux::task_memory;
+@@ -34,9 +44,11 @@ use crate::linux::task_memory;
  ///
  /// The sandbox and workload must use the same procfs/PID namespace. The
  /// sandbox TGID remains live throughout delivery, so an excluded numeric TGID
@@ -254,7 +254,7 @@ index c77a7975..9efcfaf6 100644
  pub fn mediate_process_signal(
      listener: &NotificationListener,
      notification: Notification,
-@@ -45,6 +57,16 @@ pub fn mediate_process_signal(
+@@ -46,6 +58,16 @@ pub fn mediate_process_signal(
      listener.validate_id(notification.id)?;
      let target = scalar_int(notification.args[0]);
      let signal = scalar_int(notification.args[1]);
@@ -268,11 +268,11 @@ index c77a7975..9efcfaf6 100644
 +            workload_frozen,
 +        );
 +    }
-     if target <= 0 || !(0..=64).contains(&signal) {
-         return Err(io::Error::from_raw_os_error(if target <= 0 {
-             libc::EPERM
+     if target <= 0 {
+         return Err(ProcessMediationError::Denied);
+     }
 @@ -110,6 +132,52 @@ pub fn mediate_process_signal(
-     listener.respond_value(notification.id, 0)
+     Ok(listener.respond_value(notification.id, 0)?)
  }
  
 +/// Continue a `kill` of a process group the trusted sandbox is not in.
@@ -291,12 +291,12 @@ index c77a7975..9efcfaf6 100644
 +    signal: i32,
 +    sandbox_tgid: u32,
 +    workload_frozen: &AtomicBool,
-+) -> io::Result<()> {
++) -> Result<(), ProcessMediationError> {
 +    if target == -1 {
-+        return Err(io::Error::from_raw_os_error(libc::EPERM));
++        return Err(ProcessMediationError::Denied);
 +    }
 +    if !(0..=64).contains(&signal) {
-+        return Err(io::Error::from_raw_os_error(libc::EINVAL));
++        return Err(ProcessMediationError::errno(libc::EINVAL));
 +    }
 +    let group = if target == 0 {
 +        process_group_id(notification.tid)?
@@ -304,11 +304,11 @@ index c77a7975..9efcfaf6 100644
 +        target.unsigned_abs()
 +    };
 +    if group == 0 || group == process_group_id(sandbox_tgid)? {
-+        return Err(io::Error::from_raw_os_error(libc::EPERM));
++        return Err(ProcessMediationError::Denied);
 +    }
 +    listener.validate_id(notification.id)?;
 +    refuse_resume_while_frozen(signal, workload_frozen)?;
-+    listener.respond_continue(notification.id)
++    Ok(listener.respond_continue(notification.id)?)
 +}
 +
 +/// The process group of a task, as this PID namespace numbers it; zero for a
@@ -324,7 +324,7 @@ index c77a7975..9efcfaf6 100644
  /// Continue a thread-directed signal (`tkill`, `tgkill`,
  /// `rt_tgsigqueueinfo`) aimed at an untrusted workload thread.
  ///
-@@ -1027,6 +1095,195 @@ mod tests {
+@@ -1033,6 +1101,195 @@ mod tests {
          assert!(!target.wait().unwrap().success(), "target survived SIGTERM");
      }
  
@@ -453,7 +453,7 @@ index c77a7975..9efcfaf6 100644
 +                &AtomicBool::new(false),
 +            )
 +            .unwrap_err();
-+            assert_eq!(error.raw_os_error(), Some(libc::EPERM));
++            assert!(matches!(error, ProcessMediationError::Denied));
 +            listener
 +                .respond_errno(notification.id, libc::EPERM)
 +                .unwrap();
@@ -499,7 +499,7 @@ index c77a7975..9efcfaf6 100644
 +            &AtomicBool::new(true),
 +        )
 +        .unwrap_err();
-+        assert_eq!(error.raw_os_error(), Some(libc::EPERM));
++        assert!(matches!(error, ProcessMediationError::Denied));
 +        listener
 +            .respond_errno(notification.id, libc::EPERM)
 +            .unwrap();
@@ -520,6 +520,3 @@ index c77a7975..9efcfaf6 100644
      #[test]
      fn rejects_live_sandbox_worker_tid() {
          let sandbox_tgid = std::process::id();
--- 
-2.50.1 (Apple Git-155)
-

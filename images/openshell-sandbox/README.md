@@ -1,7 +1,7 @@
 # openshell-sandbox
 
 NVIDIA OpenShell's sandbox, `openshell-sandbox`, built from OpenShell's
-source at v0.1.10 with Frontseat's patches applied
+source at v0.1.15 with Frontseat's patches applied
 (`packages/openshell-sandbox`): an IPv4-mapped loopback connect is
 local, so a dual-stack socket reaching 127.0.0.1 is not refused by an
 offline sandbox; and a workload may signal a process group of its own
