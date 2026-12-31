@@ -6,8 +6,8 @@
 # /usr/share/actions-runner.
 package:
   name: actions-runner
-  version: 2.338.0
-  epoch: 1
+  version: 2.339.1
+  epoch: 0
   description: The runner for GitHub Actions
   copyright:
     - license: MIT
@@ -39,13 +39,13 @@ pipeline:
     uses: fetch
     with:
       uri: https://github.com/actions/runner/releases/download/v${{package.version}}/actions-runner-linux-arm64-${{package.version}}.tar.gz
-      expected-sha256: 628b4a7258487b80c1d3c221095a7ded349f5ae0175fd3dfab708d07428f041b
+      expected-sha256: e281e58381a03c67a5f4387b0323ac57c879e24872a46e14570b1ef0690f49d0
       strip-components: 0
   - if: ${{build.arch}} == 'x86_64'
     uses: fetch
     with:
       uri: https://github.com/actions/runner/releases/download/v${{package.version}}/actions-runner-linux-x64-${{package.version}}.tar.gz
-      expected-sha256: af4b794c1bc41d73d40535e3fe092a39f9679cd8d965954c2aca25a05ca41d32
+      expected-sha256: 54f810059f43463d2caf9d57fec2fc04fab8f57fd207c6d77be57ff7f07ba11f
       strip-components: 0
   # Two things of the release's are left out, as nothing here can load them:
   # - externals/node*_alpine (x64 only): musl Node.js, which the runner

@@ -3,7 +3,7 @@ x86_64 PQC-MLDSA 1-r0
 x86_64 PQC-MLKEM 1-r0
 x86_64 PQC-RFC-10024 1-r0
 x86_64 PQC-SLHDSA 1-r0
-x86_64 actions-runner 2.338.0-r1
+x86_64 actions-runner 2.339.1-r0
 x86_64 bash 5.3-r15
 x86_64 bash-binsh 5.3-r15
 x86_64 binutils 2.47-r4
@@ -111,7 +111,7 @@ aarch64 PQC-MLDSA 1-r0
 aarch64 PQC-MLKEM 1-r0
 aarch64 PQC-RFC-10024 1-r0
 aarch64 PQC-SLHDSA 1-r0
-aarch64 actions-runner 2.338.0-r1
+aarch64 actions-runner 2.339.1-r0
 aarch64 bash 5.3-r15
 aarch64 bash-binsh 5.3-r15
 aarch64 binutils 2.47-r4
